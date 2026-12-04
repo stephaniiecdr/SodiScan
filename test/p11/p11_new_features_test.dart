@@ -24,6 +24,7 @@ import 'package:sodiscan/domain/usecases/delete_consumption.dart';
 import 'package:sodiscan/domain/usecases/get_consumption_history.dart';
 import 'package:sodiscan/domain/usecases/get_daily_summary.dart';
 import 'package:sodiscan/domain/usecases/get_frequent_foods.dart';
+import 'package:sodiscan/domain/usecases/manage_quick_foods.dart';
 import 'package:sodiscan/domain/usecases/record_consumption.dart';
 import 'package:sodiscan/domain/usecases/sync_consumptions.dart';
 import 'package:sodiscan/domain/usecases/update_consumption.dart';
@@ -323,18 +324,22 @@ void main() {
       expect(await GetFrequentFoods(FakeConsumptionRepository())(), isEmpty);
     });
 
-    AddConsumptionNotifier buildNotifier(FakeConsumptionRepository repository) {
+    AddConsumptionNotifier buildNotifier(FakeConsumptionRepository repository, {FakeQuickFoodRepository? quick}) {
       return AddConsumptionNotifier(
         getDailySummary: GetDailySummary(repository),
         recordConsumption: RecordConsumption(repository, clock: () => fixedNow),
         updateConsumption: UpdateConsumption(repository),
         deleteConsumption: DeleteConsumption(repository),
-        getFrequentFoods: GetFrequentFoods(repository),
+        quickFoods: ManageQuickFoods(
+          quick ?? FakeQuickFoodRepository(foods: [indomieQuickFood()]),
+          repository,
+          clock: () => fixedNow,
+        ),
         clock: () => fixedNow,
       );
     }
 
-    test('notifier memuat daftar catat cepat bersama ringkasan', () async {
+    test('notifier memuat daftar catat cepat yang disimpan bersama ringkasan', () async {
       final notifier = buildNotifier(FakeConsumptionRepository(items: [indomieConsumption()]));
 
       await notifier.load();
@@ -379,9 +384,13 @@ void main() {
       expect(AddConsumptionNotifier.quickAddSuccessText(food), 'Bakso dicatat lagi (800 mg).');
     });
 
-    testWidgets('UI: chip Catat Cepat mencatat makanan dengan sekali tekan', (tester) async {
+    testWidgets('UI: kartu Catat Cepat mencatat makanan dengan sekali tekan', (tester) async {
       final repository = FakeConsumptionRepository(items: [indomieConsumption()]);
-      await pumpHomeApp(tester, repository: repository, quickAdd: true);
+      await pumpHomeApp(
+        tester,
+        repository: repository,
+        quickFoods: FakeQuickFoodRepository(foods: [indomieQuickFood()]),
+      );
 
       expect(find.byKey(const Key('quickAddSection')), findsOneWidget);
       await tester.ensureVisible(find.byKey(const Key('quickAdd_0')));
@@ -393,8 +402,19 @@ void main() {
       expect(find.text('1500 mg / 2000 mg'), findsOneWidget);
     });
 
-    testWidgets('UI: bagian Catat Cepat tidak tampil jika belum ada riwayat', (tester) async {
-      await pumpHomeApp(tester, repository: FakeConsumptionRepository(), quickAdd: true);
+    testWidgets('UI: Catat Cepat yang masih kosong menampilkan petunjuk, bukan makanan dari riwayat', (tester) async {
+      await pumpHomeApp(
+        tester,
+        repository: FakeConsumptionRepository(items: [indomieConsumption()]),
+        quickFoods: FakeQuickFoodRepository(),
+      );
+
+      expect(find.byKey(const Key('quickAddHint')), findsOneWidget);
+      expect(find.byKey(const Key('quickAdd_0')), findsNothing);
+    });
+
+    testWidgets('UI: bagian Catat Cepat tidak tampil jika fiturnya tidak tersedia', (tester) async {
+      await pumpHomeApp(tester, repository: FakeConsumptionRepository());
 
       expect(find.byKey(const Key('quickAddSection')), findsNothing);
     });

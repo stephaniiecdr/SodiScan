@@ -54,7 +54,7 @@ void main() {
 
     expect(find.text('Edit Konsumsi'), findsNothing);
     expect(find.text('Indomie Soto'), findsOneWidget);
-    expect(tester.widget<Text>(dailyTotal()).data, '1800 mg / 2000 mg');
+    expect(tester.widget<Text>(dailyTotal()).textSpan?.toPlainText(), '1800 mg / 2000 mg');
     expect(find.text('Mendekati Batas'), findsOneWidget);
     expect(find.text('Perubahan berhasil disimpan.'), findsOneWidget);
     expect(repository.items, hasLength(1));

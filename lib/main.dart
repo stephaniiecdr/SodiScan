@@ -15,6 +15,7 @@ import 'data/datasources/remote/open_food_facts_remote_data_source.dart';
 import 'data/repositories/consumption_repository_impl.dart';
 import 'data/repositories/consumption_sync_repository_impl.dart';
 import 'data/repositories/product_repository_impl.dart';
+import 'data/repositories/quick_food_repository_impl.dart';
 import 'data/repositories/settings_repository_impl.dart';
 import 'data/services/local_auth_device_authenticator.dart';
 import 'data/services/local_notification_service.dart';
@@ -33,6 +34,7 @@ Future<void> main() async {
   final box = await Hive.openBox<Map>(ConsumptionLocalDataSource.boxName);
   final deletedBox = await Hive.openBox<dynamic>(ConsumptionLocalDataSource.deletedBoxName);
   final settingsBox = await Hive.openBox<dynamic>(SettingsRepositoryImpl.boxName);
+  final quickFoodBox = await Hive.openBox<dynamic>(QuickFoodRepositoryImpl.boxName);
   final notificationService = await LocalNotificationService.create();
   final client = LoggingHttpClient(http.Client());
   AppLog.d('App', 'Inisialisasi selesai (${box.length} catatan lokal)');
@@ -42,6 +44,7 @@ Future<void> main() async {
       consumptionRepository: ConsumptionRepositoryImpl(ConsumptionLocalDataSource(box, deletedBox: deletedBox)),
       consumptionSyncRepository: ConsumptionSyncRepositoryImpl(ConsumptionRemoteDataSource(client, baseUrl: apiBaseUrl)),
       productRepository: ProductRepositoryImpl(OpenFoodFactsRemoteDataSource(client)),
+      quickFoodRepository: QuickFoodRepositoryImpl(quickFoodBox),
       settingsRepository: SettingsRepositoryImpl(settingsBox),
       authenticator: LocalAuthDeviceAuthenticator(),
       notificationService: notificationService,

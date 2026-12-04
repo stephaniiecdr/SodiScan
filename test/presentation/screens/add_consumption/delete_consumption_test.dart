@@ -45,40 +45,41 @@ void main() {
   Finder dailyTotal() => find.byKey(const Key('dailyTotalText'));
 
   Future<void> tapDelete(WidgetTester tester, String id) async {
+    await tester.ensureVisible(find.byKey(Key('deleteConsumption-$id')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(Key('deleteConsumption-$id')));
     await tester.pumpAndSettle();
   }
 
-  testWidgets('hapus konsumsi setelah konfirmasi lalu total dan status dihitung ulang', (tester) async {
+  testWidgets('hapus konsumsi langsung lalu total dan status dihitung ulang', (tester) async {
     repository = FakeConsumptionRepository(items: [indomieConsumption(), keripik()]);
     await pumpScreen(tester);
-    expect(tester.widget<Text>(dailyTotal()).data, '1650 mg / 2000 mg');
+    expect(tester.widget<Text>(dailyTotal()).textSpan?.toPlainText(), '1650 mg / 2000 mg');
     expect(find.text('Mendekati Batas'), findsOneWidget);
 
     await tapDelete(tester, 'keripik-1');
-    expect(find.text('Hapus Konsumsi?'), findsOneWidget);
-    expect(find.text('Keripik Kentang (900 mg) akan dihapus dari catatan.'), findsOneWidget);
-
-    await tester.tap(find.byKey(const Key('confirmDeleteButton')));
-    await tester.pumpAndSettle();
 
     expect(repository.items.map((item) => item.id), ['indomie-1']);
     expect(find.text('Keripik Kentang'), findsNothing);
-    expect(tester.widget<Text>(dailyTotal()).data, '750 mg / 2000 mg');
+    expect(tester.widget<Text>(dailyTotal()).textSpan?.toPlainText(), '750 mg / 2000 mg');
     expect(find.text('Aman'), findsOneWidget);
-    expect(find.text('Konsumsi dihapus.'), findsOneWidget);
+    expect(find.text('Keripik Kentang dihapus.'), findsOneWidget);
   });
 
-  testWidgets('menekan Batal tidak menghapus apa pun', (tester) async {
+  testWidgets('Urungkan mengembalikan catatan yang sama dan menghapus tombstone', (tester) async {
     repository = FakeConsumptionRepository(items: [indomieConsumption()]);
     await pumpScreen(tester);
 
     await tapDelete(tester, 'indomie-1');
-    await tester.tap(find.text('Batal'));
+    expect(find.text('Belum Ada Data'), findsOneWidget);
+
+    await tester.tap(find.text('Urungkan'));
     await tester.pumpAndSettle();
 
-    expect(repository.items, hasLength(1));
+    expect(repository.items.single.id, 'indomie-1');
+    expect(await repository.getDeletedIds(), isEmpty);
     expect(find.text('Indomie Mi Goreng'), findsOneWidget);
+    expect(tester.widget<Text>(dailyTotal()).textSpan?.toPlainText(), '750 mg / 2000 mg');
   });
 
   testWidgets('menghapus konsumsi terakhir menampilkan empty state', (tester) async {
@@ -86,8 +87,6 @@ void main() {
     await pumpScreen(tester);
 
     await tapDelete(tester, 'indomie-1');
-    await tester.tap(find.byKey(const Key('confirmDeleteButton')));
-    await tester.pumpAndSettle();
 
     expect(find.text('Belum Ada Data'), findsOneWidget);
   });
@@ -97,11 +96,10 @@ void main() {
     await pumpScreen(tester);
 
     await tapDelete(tester, 'indomie-1');
-    await tester.tap(find.byKey(const Key('confirmDeleteButton')));
-    await tester.pumpAndSettle();
 
     expect(find.text(AddConsumptionNotifier.deleteErrorText), findsOneWidget);
+    expect(find.text('Urungkan'), findsNothing);
     expect(find.text('Indomie Mi Goreng'), findsOneWidget);
-    expect(tester.widget<Text>(dailyTotal()).data, '750 mg / 2000 mg');
+    expect(tester.widget<Text>(dailyTotal()).textSpan?.toPlainText(), '750 mg / 2000 mg');
   });
 }

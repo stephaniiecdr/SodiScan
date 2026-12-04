@@ -12,9 +12,9 @@ class ProductLookupNotifier extends StateNotifier<ProductLookupState> {
   ProductLookupNotifier({
     required GetProductByBarcode getProductByBarcode,
     required RecordConsumption recordConsumption,
-  })  : _getProductByBarcode = getProductByBarcode,
-        _recordConsumption = recordConsumption,
-        super(const ProductLookupState());
+  }) : _getProductByBarcode = getProductByBarcode,
+       _recordConsumption = recordConsumption,
+       super(const ProductLookupState());
 
   static const String _tag = 'Produk';
   static const String notFoundText = 'Produk dengan barcode ini belum ada di Open Food Facts.';
@@ -49,18 +49,25 @@ class ProductLookupNotifier extends StateNotifier<ProductLookupState> {
     await search(barcode);
   }
 
-  Future<bool> submit(double amount) async {
+  /// Catatan terakhir yang berhasil disimpan, agar Beranda bisa menyimpannya ke Catat Cepat.
+  FoodConsumption? lastSaved;
+
+  /// [consumedAt] `null` berarti dimakan sekarang.
+  Future<bool> submit(double amount, {DateTime? consumedAt}) async {
     final product = state.product;
     if (state.isSubmitting || state.status != LookupStatus.success || product == null) return false;
     emit(state.copyWith(isSubmitting: true, clearSubmitError: true));
 
     final error = await runSubmit(
-      () => _recordConsumption(
-        productName: clampProductName(product.name),
-        sodiumMg: product.sodiumFor(amount),
-        source: ConsumptionSource.scan,
-        barcode: product.barcode,
-      ),
+      () async {
+        lastSaved = await _recordConsumption(
+          productName: clampProductName(product.name),
+          sodiumMg: product.sodiumFor(amount),
+          source: ConsumptionSource.scan,
+          barcode: product.barcode,
+          consumedAt: consumedAt,
+        );
+      },
       fallbackMessage: submitErrorText,
       tag: _tag,
     );

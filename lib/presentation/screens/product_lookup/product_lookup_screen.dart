@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/theme/app_theme.dart';
 import '../../../domain/usecases/get_product_by_barcode.dart';
 import '../../../domain/usecases/record_consumption.dart';
 import '../../providers/manual_entry_draft.dart';
 import '../../providers/product_lookup_notifier.dart';
 import '../../providers/product_lookup_state.dart';
 import '../../widgets/adaptive_layout.dart';
+import '../../widgets/section_card.dart';
 import '../../widgets/state_message.dart';
 import 'barcode_search_form.dart';
 import 'portion_form.dart';
@@ -44,28 +46,33 @@ class ProductLookupScreen extends StatelessWidget {
     final searchForm = BarcodeSearchForm(initialBarcode: initialBarcode);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Cari Produk')),
+      appBar: subpageAppBar('Cari Produk'),
       body: isExpandedWidth(context)
           ? TwoPaneLayout(
               key: const Key('lookupTwoPane'),
               primary: ListView(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
                 keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
                 children: [searchForm],
               ),
               secondary: ListView(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
                 keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
                 children: [_LookupResult(state: state)],
               ),
             )
-          : ListView(
-              padding: adaptivePadding(context),
-              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          // Kolom pencarian menempel di atas; hasil produk digulir di bawahnya.
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                searchForm,
-                const SizedBox(height: 24),
-                _LookupResult(state: state),
+                Padding(padding: adaptivePadding(context, base: 20).copyWith(top: 4, bottom: 16), child: searchForm),
+                Expanded(
+                  child: ListView(
+                    padding: adaptivePadding(context, base: 20).copyWith(top: 4, bottom: 32),
+                    keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                    children: [_LookupResult(state: state)],
+                  ),
+                ),
               ],
             ),
     );
@@ -81,53 +88,115 @@ class _LookupResult extends StatelessWidget {
   Widget build(BuildContext context) {
     return switch (state.status) {
       LookupStatus.idle => const StateMessage(
-          icon: Icons.qr_code_scanner,
-          title: 'Cari Produk Kemasan',
-          message: 'Ketik kode barcode atau tekan ikon kamera untuk memindai kemasan.',
-        ),
-      LookupStatus.loading => Padding(
-          padding: const EdgeInsets.all(24),
-          child: Semantics(
-            liveRegion: true,
-            child: const Column(
-              children: [
-                CircularProgressIndicator(),
-                SizedBox(height: 12),
-                Text('Mencari produk...'),
-              ],
-            ),
-          ),
-        ),
+        icon: Icons.qr_code_scanner_rounded,
+        title: 'Cari Produk Kemasan',
+        message: 'Ketik kode barcode atau tekan ikon kamera untuk memindai kemasan.',
+      ),
+      LookupStatus.loading => const _LoadingSkeleton(),
       LookupStatus.empty => StateMessage(
-          icon: Icons.search_off,
-          title: state.product == null ? 'Produk Tidak Ditemukan' : 'Data Natrium Tidak Tersedia',
-          message: '${state.message} Gunakan Input Manual untuk mencatat konsumsi.',
-          actionLabel: 'Input Manual',
-          actionIcon: Icons.edit_note,
-          onAction: () => _openManualEntry(context),
-        ),
+        icon: Icons.search_off_rounded,
+        tone: StateTone.warning,
+        title: state.product == null ? 'Produk Tidak Ditemukan' : 'Data Natrium Tidak Tersedia',
+        message: '${state.message} Gunakan Input Manual untuk mencatat konsumsi.',
+        actionLabel: 'Input Manual',
+        actionIcon: Icons.edit_note_rounded,
+        onAction: () => _openManualEntry(context),
+      ),
       LookupStatus.error => StateMessage(
-          icon: Icons.wifi_off,
-          title: 'Terjadi Kesalahan',
-          message: state.message ?? ProductLookupNotifier.networkErrorText,
-          actionLabel: 'Coba Lagi',
-          onAction: context.read<ProductLookupNotifier>().retry,
-          secondaryActionLabel: 'Input Manual',
-          onSecondaryAction: () => _openManualEntry(context),
-        ),
+        icon: Icons.wifi_off_rounded,
+        tone: StateTone.danger,
+        title: 'Terjadi Kesalahan',
+        message: state.message ?? ProductLookupNotifier.networkErrorText,
+        actionLabel: 'Coba Lagi',
+        onAction: context.read<ProductLookupNotifier>().retry,
+        secondaryActionLabel: 'Input Manual',
+        onSecondaryAction: () => _openManualEntry(context),
+      ),
       LookupStatus.success => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            ProductInfoCard(product: state.product!),
-            const SizedBox(height: 24),
-            PortionForm(key: ValueKey(state.product!.barcode), product: state.product!),
-          ],
-        ),
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ProductInfoCard(product: state.product!),
+          const SizedBox(height: 24),
+          PortionForm(key: ValueKey(state.product!.barcode), product: state.product!),
+        ],
+      ),
     };
   }
 
   /// Kembali ke Beranda dan minta form Input Manual dibuka dengan nama produk dan barcode yang sudah diketahui.
   void _openManualEntry(BuildContext context) {
     Navigator.of(context).pop(LookupResult.manualEntry(state.manualEntryDraft));
+  }
+}
+
+/// Kerangka kartu produk saat pencarian berjalan.
+class _LoadingSkeleton extends StatelessWidget {
+  const _LoadingSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    Widget bar(double width, double height) => Container(
+      width: width,
+      height: height,
+      decoration: BoxDecoration(color: AppColors.navy50, borderRadius: BorderRadius.circular(999)),
+    );
+
+    return Semantics(
+      liveRegion: true,
+      child: Column(
+        children: [
+          ExcludeSemantics(
+            child: Card(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          width: 64,
+                          height: 64,
+                          decoration: BoxDecoration(
+                            color: AppColors.navy50,
+                            borderRadius: BorderRadius.circular(AppRadius.md),
+                          ),
+                        ),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              bar(180, 14),
+                              const SizedBox(height: 10),
+                              bar(80, 10),
+                              const SizedBox(height: 10),
+                              bar(120, 10),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 22),
+                    for (var i = 0; i < 3; i++)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [bar(110, 10), bar(56, 10)],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 20),
+          const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5)),
+          const SizedBox(height: 10),
+          Text('Mencari produk...', style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.muted)),
+        ],
+      ),
+    );
   }
 }

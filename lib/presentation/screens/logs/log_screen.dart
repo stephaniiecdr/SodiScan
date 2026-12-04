@@ -6,7 +6,9 @@ import '../../../core/logging/app_log.dart';
 import '../../../core/logging/log_entry.dart';
 import '../../../core/logging/log_store.dart';
 import '../../../core/utils/date_format.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../widgets/adaptive_layout.dart';
+import '../../widgets/section_card.dart';
 import '../../widgets/state_message.dart';
 
 /// Menampilkan log aplikasi agar masalah saat aplikasi berjalan bisa
@@ -81,49 +83,71 @@ class _LogScreenState extends State<LogScreen> {
   Widget build(BuildContext context) {
     final visible = _visible;
 
+    final padding = adaptivePadding(context, base: 20);
+
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Log Aplikasi'),
+      appBar: subpageAppBar(
+        'Log Aplikasi',
         actions: [
-          IconButton(tooltip: 'Muat ulang', icon: const Icon(Icons.refresh), onPressed: _reload),
-          IconButton(tooltip: 'Salin log', icon: const Icon(Icons.copy), onPressed: visible.isEmpty ? null : _copy),
-          IconButton(tooltip: 'Hapus log', icon: const Icon(Icons.delete_outline), onPressed: _entries.isEmpty ? null : _clear),
+          IconButton(tooltip: 'Muat ulang', icon: const Icon(Icons.refresh_rounded), onPressed: _reload),
+          IconButton(
+            tooltip: 'Hapus log',
+            icon: const Icon(Icons.delete_outline_rounded),
+            onPressed: _entries.isEmpty ? null : _clear,
+          ),
+          const SizedBox(width: 4),
+          Tooltip(
+            message: 'Salin log',
+            child: FilledButton.icon(
+              style: FilledButton.styleFrom(
+                minimumSize: const Size(0, 40),
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                shape: const StadiumBorder(),
+                textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(fontSize: 13),
+              ),
+              onPressed: visible.isEmpty ? null : _copy,
+              icon: const Icon(Icons.copy_rounded, size: 15),
+              label: const Text('Salin'),
+            ),
+          ),
         ],
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: adaptivePadding(context, base: 8),
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 4,
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: padding.copyWith(top: 2, bottom: 12),
+            child: Row(
               children: [
-                for (final level in LogLevel.values)
+                for (final level in LogLevel.values) ...[
+                  if (level != LogLevel.values.first) const SizedBox(width: 8),
                   ChoiceChip(
                     key: Key('logFilter_${level.name}'),
                     label: Text(level == LogLevel.debug ? 'Semua' : '≥ ${level.label}'),
                     selected: _minLevel == level,
                     onSelected: (_) => setState(() => _minLevel = level),
                   ),
+                ],
               ],
             ),
           ),
-          const Divider(height: 1),
           Expanded(
             child: visible.isEmpty
                 ? const Center(
-                    child: StateMessage(
-                      icon: Icons.receipt_long_outlined,
-                      title: 'Belum Ada Log',
-                      message: 'Log aktivitas dan error aplikasi akan muncul di sini.',
+                    child: SingleChildScrollView(
+                      child: StateMessage(
+                        icon: Icons.receipt_long_outlined,
+                        title: 'Belum Ada Log',
+                        message: 'Log aktivitas dan error aplikasi akan muncul di sini.',
+                      ),
                     ),
                   )
-                : ListView.separated(
-                    padding: adaptivePadding(context, base: 0),
-                    itemCount: visible.length,
-                    separatorBuilder: (_, _) => const Divider(height: 1),
-                    itemBuilder: (_, index) => _LogTile(entry: visible[index]),
+                : ListView(
+                    padding: padding.copyWith(top: 0, bottom: 32),
+                    children: [
+                      GroupedCard(children: [for (final entry in visible) _LogTile(entry: entry)]),
+                    ],
                   ),
           ),
         ],
@@ -137,23 +161,50 @@ class _LogTile extends StatelessWidget {
 
   final LogEntry entry;
 
-  Color _color(ColorScheme scheme) => switch (entry.level) {
-        LogLevel.debug => scheme.outline,
-        LogLevel.info => scheme.primary,
-        LogLevel.warning => Colors.orange.shade800,
-        LogLevel.error => scheme.error,
-      };
+  (Color, Color) get _colors => switch (entry.level) {
+    LogLevel.debug => (const Color(0xFFF1F3F7), AppColors.muted),
+    LogLevel.info => (AppColors.navy50, AppColors.navy700),
+    LogLevel.warning => (const Color(0xFFFFF0DD), const Color(0xFF9E4F0A)),
+    LogLevel.error => (AppColors.dangerSoft, AppColors.danger),
+  };
 
   @override
   Widget build(BuildContext context) {
-    final color = _color(Theme.of(context).colorScheme);
-    final detail = [if (entry.error != null) entry.error!, '${formatDateId(entry.time)} ${formatTimeId(entry.time)}'].join('\n');
+    final (background, foreground) = _colors;
+    const mono = TextStyle(fontFamily: 'monospace', fontFamilyFallback: ['Courier New', 'Courier']);
 
-    return ListTile(
-      dense: true,
-      leading: Text(entry.level.label, style: TextStyle(color: color, fontWeight: FontWeight.bold)),
-      title: Text('${entry.tag}: ${entry.message}'),
-      subtitle: Text(detail),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(6)),
+                child: Text(
+                  entry.level.label,
+                  style: mono.copyWith(fontSize: 10, fontWeight: FontWeight.w600, color: foreground),
+                ),
+              ),
+              Text(
+                '${formatDateId(entry.time)} ${formatTimeId(entry.time)}',
+                style: mono.copyWith(fontSize: 11, color: AppColors.muted),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text('${entry.tag}: ${entry.message}', style: mono.copyWith(fontSize: 12, height: 1.5, color: AppColors.ink)),
+          if (entry.error != null) ...[
+            const SizedBox(height: 4),
+            Text(entry.error!, style: mono.copyWith(fontSize: 11, height: 1.5, color: AppColors.danger)),
+          ],
+        ],
+      ),
     );
   }
 }

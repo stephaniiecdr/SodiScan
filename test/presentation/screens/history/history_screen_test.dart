@@ -11,6 +11,7 @@ import 'package:sodiscan/presentation/providers/add_consumption_notifier.dart';
 import 'package:sodiscan/presentation/screens/home/home_screen.dart';
 
 import '../../../helpers/fake_consumption_repository.dart';
+import '../../../helpers/pump_home_app.dart';
 
 void main() {
   late FakeConsumptionRepository repository;
@@ -21,6 +22,8 @@ void main() {
   }
 
   Future<void> pumpHome(WidgetTester tester) async {
+    // Ukuran HP portrait: grafik mingguan di atas kartu harian butuh tinggi layar HP sungguhan.
+    useLogicalSize(tester, phonePortrait);
     final notifier = AddConsumptionNotifier(
       getDailySummary: GetDailySummary(repository),
       recordConsumption: RecordConsumption(repository, clock: () => fixedNow),
