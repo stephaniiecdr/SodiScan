@@ -1,0 +1,697 @@
+00:00 +0: loading C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/core/date_format_test.dart
+00:00 +0: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/core/date_format_test.dart: memformat tanggal dalam Bahasa Indonesia
+00:00 +1: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/core/logging/app_log_test.dart: AppLog mencatat ke store dan mencetak ke konsol
+00:00 +2: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/core/logging/app_log_test.dart: AppLog log di bawah minLevel diabaikan (mode release)
+00:00 +3: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/core/logging/app_log_test.dart: AppLog error dan stack trace ikut tersimpan
+00:00 +4: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/core/logging/app_log_test.dart: AppLog store yang error tidak membuat aplikasi crash
+00:00 +5: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/core/logging/app_log_test.dart: InMemoryLogStore membuang log tertua jika melebihi batas
+00:00 +6: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/core/logging/app_log_test.dart: LogEntry toMap lalu tryFromMap menghasilkan data yang sama
+00:00 +7: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/core/logging/app_log_test.dart: LogEntry data rusak menghasilkan null
+00:00 +8: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/consumption_api_test.dart: Unit test wajib Pertemuan 6 1. Model valid: JSON lengkap diubah menjadi model dan entity
+00:00 +9: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/consumption_api_test.dart: Unit test wajib Pertemuan 6 2. Model invalid: field wajib hilang atau salah tipe ditolak dengan FormatException
+00:00 +10: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/consumption_api_test.dart: Unit test wajib Pertemuan 6 3. API sukses: GET memuat daftar dan PUT mengirim JSON ke endpoint yang benar
+00:00 +11: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/consumption_api_test.dart: Unit test wajib Pertemuan 6 4. Data kosong: server mengembalikan daftar kosong
+00:00 +12: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/consumption_api_test.dart: Unit test wajib Pertemuan 6 5. HTTP gagal: status 500, offline, dan timeout menjadi NetworkFailure
+[SodiScan] 2026-12-04T11:09:43.121533 [WARN] Repository: Gagal memuat data dari server (jaringan) | ApiException(500): Server merespons 500
+[SodiScan] 2026-12-04T11:09:43.127078 [WARN] Repository: Gagal memuat data dari server (jaringan) | ClientException: offline, uri=http://localhost:8080/api/consumptions
+[SodiScan] 2026-12-04T11:09:43.149687 [WARN] Repository: Gagal memuat data dari server (jaringan) | TimeoutException after 0:00:00.020000: Future not completed
+[SodiScan] 2026-12-04T11:09:43.153601 [WARN] Repository: Gagal menyimpan data ke server (jaringan) | ApiException(500): Server merespons 500
+00:00 +13: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/consumption_api_test.dart: Unit test wajib Pertemuan 6 6. JSON rusak: body bukan JSON, tanpa "data", atau item tidak valid menjadi DataFormatFailure
+[SodiScan] 2026-12-04T11:09:43.158482 [ERROR] Repository: Data rusak saat memuat data dari server | FormatException: Unexpected end of input (at character 11)
+{"data": [
+          ^
+
+#0      _ChunkedJsonParser.fail (dart:convert-patch/convert_patch.dart:1466:5)
+#1      _ChunkedJsonParser.close (dart:convert-patch/convert_patch.dart:496:7)
+#2      _parseJson (dart:convert-patch/convert_patch.dart:36:10)
+#3      JsonDecoder.convert (dart:convert/json.dart:640:36)
+#4      JsonCodec.decode (dart:convert/json.dart:219:41)
+#5      jsonDecode (dart:convert/json.dart:160:12)
+#6      ConsumptionRemoteDataSource.fetchAll (package:sodiscan/data/datasources/remote/consumption_remote_data_source.dart:30:18)
+<asynchronous suspension>
+#7      ConsumptionSyncRepositoryImpl.fetchFromServer.<anonymous closure> (package:sodiscan/data/repositories/consumption_sync_repository_impl.dart:15:22)
+<asynchronous suspension>
+#8      guardRemote (package:sodiscan/data/repositories/repository_guard.dart:22:12)
+<asynchronous suspension>
+#9      Throws._matchFuture (package:matcher/src/expect/throws_matcher.dart:103:19)
+<asynchronous suspension>
+#10     _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:153:17)
+<asynchronous suspension>
+#11     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+#12     expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#13     main.<anonymous closure>.<anonymous closure> (file:///C:/Users/stephanie/SEM%205/Pemrograman%20Mobile/SodiScan/test/data/consumption_api_test.dart:128:9)
+<asynchronous suspension>
+#14     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#15     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#16     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+
+[SodiScan] 2026-12-04T11:09:43.159987 [ERROR] Repository: Data rusak saat memuat data dari server | FormatException: Unexpected character (at character 1)
+<html>Bad Gateway</html>
+^
+
+#0      _ChunkedJsonParser.fail (dart:convert-patch/convert_patch.dart:1466:5)
+#1      _ChunkedJsonParser.parseNumber (dart:convert-patch/convert_patch.dart:1332:9)
+#2      _ChunkedJsonParser.parse (dart:convert-patch/convert_patch.dart:934:22)
+#3      _parseJson (dart:convert-patch/convert_patch.dart:35:10)
+#4      JsonDecoder.convert (dart:convert/json.dart:640:36)
+#5      JsonCodec.decode (dart:convert/json.dart:219:41)
+#6      jsonDecode (dart:convert/json.dart:160:12)
+#7      ConsumptionRemoteDataSource.fetchAll (package:sodiscan/data/datasources/remote/consumption_remote_data_source.dart:30:18)
+<asynchronous suspension>
+#8      ConsumptionSyncRepositoryImpl.fetchFromServer.<anonymous closure> (package:sodiscan/data/repositories/consumption_sync_repository_impl.dart:15:22)
+<asynchronous suspension>
+#9      guardRemote (package:sodiscan/data/repositories/repository_guard.dart:22:12)
+<asynchronous suspension>
+#10     Throws._matchFuture (package:matcher/src/expect/throws_matcher.dart:103:19)
+<asynchronous suspension>
+#11     _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:153:17)
+<asynchronous suspension>
+#12     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+#13     expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#14     main.<anonymous closure>.<anonymous closure> (file:///C:/Users/stephanie/SEM%205/Pemrograman%20Mobile/SodiScan/test/data/consumption_api_test.dart:128:9)
+<asynchronous suspension>
+#15     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#16     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#17     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+
+[SodiScan] 2026-12-04T11:09:43.160973 [ERROR] Repository: Data rusak saat memuat data dari server | FormatException: Respons server tidak memiliki daftar "data".
+#0      ConsumptionRemoteDataSource.fetchAll (package:sodiscan/data/datasources/remote/consumption_remote_data_source.dart:32:7)
+<asynchronous suspension>
+#1      ConsumptionSyncRepositoryImpl.fetchFromServer.<anonymous closure> (package:sodiscan/data/repositories/consumption_sync_repository_impl.dart:15:22)
+<asynchronous suspension>
+#2      guardRemote (package:sodiscan/data/repositories/repository_guard.dart:22:12)
+<asynchronous suspension>
+#3      Throws._matchFuture (package:matcher/src/expect/throws_matcher.dart:103:19)
+<asynchronous suspension>
+#4      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:153:17)
+<asynchronous suspension>
+#5      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+#6      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#7      main.<anonymous closure>.<anonymous closure> (file:///C:/Users/stephanie/SEM%205/Pemrograman%20Mobile/SodiScan/test/data/consumption_api_test.dart:128:9)
+<asynchronous suspension>
+#8      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#9      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#10     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+
+[SodiScan] 2026-12-04T11:09:43.161946 [ERROR] Repository: Data rusak saat memuat data dari server | FormatException: Field sodiumMg harus angka lebih dari 0.
+#0      new FoodConsumptionModel.fromJson (package:sodiscan/data/models/food_consumption_model.dart:60:7)
+#1      MappedListIterable.elementAt (dart:_internal/iterable.dart:443:31)
+#2      ListIterator.moveNext (dart:_internal/iterable.dart:372:26)
+#3      new _GrowableList._ofEfficientLengthIterable (dart:core-patch/growable_array.dart:194:27)
+#4      new _GrowableList.of (dart:core-patch/growable_array.dart:154:28)
+#5      new List.of (dart:core-patch/array_patch.dart:39:18)
+#6      ListIterable.toList (dart:_internal/iterable.dart:224:7)
+#7      ConsumptionRemoteDataSource.fetchAll (package:sodiscan/data/datasources/remote/consumption_remote_data_source.dart:34:70)
+<asynchronous suspension>
+#8      ConsumptionSyncRepositoryImpl.fetchFromServer.<anonymous closure> (package:sodiscan/data/repositories/consumption_sync_repository_impl.dart:15:22)
+<asynchronous suspension>
+#9      guardRemote (package:sodiscan/data/repositories/repository_guard.dart:22:12)
+<asynchronous suspension>
+#10     Throws._matchFuture (package:matcher/src/expect/throws_matcher.dart:103:19)
+<asynchronous suspension>
+#11     _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:153:17)
+<asynchronous suspension>
+#12     StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+#13     expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#14     main.<anonymous closure>.<anonymous closure> (file:///C:/Users/stephanie/SEM%205/Pemrograman%20Mobile/SodiScan/test/data/consumption_api_test.dart:128:9)
+<asynchronous suspension>
+#15     Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#16     Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#17     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+
+00:00 +14: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/consumption_api_test.dart: Issue #5 zona waktu dan Issue #2 updatedAt consumedAt ber-offset Z dikonversi ke waktu lokal perangkat
+00:00 +15: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/consumption_api_test.dart: Issue #5 zona waktu dan Issue #2 updatedAt consumedAt dengan offset +07:00 menunjuk instan yang sama dengan UTC
+00:00 +16: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/consumption_api_test.dart: Issue #5 zona waktu dan Issue #2 updatedAt toJson mengirim tanggal dalam UTC berakhiran Z
+00:00 +17: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/consumption_api_test.dart: Issue #5 zona waktu dan Issue #2 updatedAt updatedAt opsional: tidak ada di JSON berarti null
+00:00 +18: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/consumption_api_test.dart: Issue #5 zona waktu dan Issue #2 updatedAt updatedAt dibaca, dikirim, dan dipakai sebagai lastModifiedAt
+00:00 +19: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/consumption_api_test.dart: Issue #5 zona waktu dan Issue #2 updatedAt fromMap/toMap Hive menyimpan updatedAt dan tetap kompatibel dengan data lama
+00:00 +20: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/consumption_persistence_test.dart: Create: data tetap ada setelah aplikasi ditutup dan dibuka kembali
+00:00 +21: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/consumption_persistence_test.dart: Update: perubahan tetap tersimpan setelah aplikasi dibuka kembali
+00:00 +22: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/consumption_persistence_test.dart: Delete: data yang dihapus tidak muncul lagi setelah aplikasi dibuka kembali
+00:00 +23: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/consumption_repository_impl_test.dart: menyimpan konsumsi ke Hive dan membacanya kembali per tanggal
+00:00 +24: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/hive_log_store_test.dart: log tetap ada setelah aplikasi ditutup dan dibuka kembali
+00:00 +25: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/hive_log_store_test.dart: log tetap ada setelah aplikasi ditutup dan dibuka kembali
+00:00 +26: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/hive_log_store_test.dart: log tetap ada setelah aplikasi ditutup dan dibuka kembali
+00:00 +27: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/consumption_repository_impl_test.dart: mengubah nama dan sodium konsumsi tanpa mengubah id dan waktu
+00:00 +28: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/hive_log_store_test.dart: hanya menyimpan log terbaru sesuai batas
+00:00 +29: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/hive_log_store_test.dart: hanya menyimpan log terbaru sesuai batas
+00:00 +30: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/hive_log_store_test.dart: baris rusak dilewati, log lain tetap terbaca
+00:00 +31: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/hive_log_store_test.dart: clear menghapus semua log
+00:00 +32: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/logging_http_client_test.dart: request sukses dicatat sebagai INFO dengan status
+00:01 +33: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/logging_http_client_test.dart: status error dicatat sebagai WARN
+00:01 +34: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/logging_http_client_test.dart: error koneksi dicatat lalu diteruskan ke pemanggil
+00:01 +35: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/logging_http_client_test.dart: isi body tidak ikut dicatat
+00:01 +36: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/open_food_facts_remote_data_source_test.dart: mengambil produk dan mengubah natrium dari gram ke mg
+00:01 +37: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/open_food_facts_remote_data_source_test.dart: produk tanpa data natrium menghasilkan nilai natrium null
+00:01 +38: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/open_food_facts_remote_data_source_test.dart: status 404 atau status 0 berarti produk tidak ditemukan
+00:01 +39: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/open_food_facts_remote_data_source_test.dart: repository mengubah error server dan timeout menjadi NetworkFailure
+[SodiScan] 2026-12-04T11:09:43.929620 [WARN] Repository: Gagal mengambil data produk (jaringan) | ClientException: Open Food Facts merespons 500, uri=https://world.openfoodfacts.org/api/v2/product/<barcode>.json
+[SodiScan] 2026-12-04T11:09:43.960028 [WARN] Repository: Gagal mengambil data produk (jaringan) | TimeoutException after 0:00:00.020000: Future not completed
+[SodiScan] 2026-12-04T11:09:43.961985 [WARN] Repository: Gagal mengambil data produk (jaringan) | ClientException: offline, uri=https://world.openfoodfacts.org/api/v2/product/<barcode>.json
+00:01 +40: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/repository_guard_test.dart: guardStorage meneruskan hasil jika berhasil
+00:01 +41: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/repository_guard_test.dart: guardStorage mengubah error apa pun menjadi StorageFailure
+[SodiScan] 2026-12-04T11:09:44.042502 [ERROR] Repository: Gagal membaca (penyimpanan lokal) | Bad state: box tertutup
+#0      main.<anonymous closure>.<anonymous closure>.<anonymous closure> (file:///C:/Users/stephanie/SEM%205/Pemrograman%20Mobile/SodiScan/test/data/repository_guard_test.dart:17:61)
+#1      guardStorage (package:sodiscan/data/repositories/repository_guard.dart:9:21)
+#2      main.<anonymous closure>.<anonymous closure> (file:///C:/Users/stephanie/SEM%205/Pemrograman%20Mobile/SodiScan/test/data/repository_guard_test.dart:17:25)
+#3      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:25)
+<asynchronous suspension>
+#4      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#5      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+
+00:01 +42: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/repository_guard_test.dart: guardStorage Failure yang sudah spesifik tidak dibungkus ulang
+00:01 +43: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/repository_guard_test.dart: guardRemote JSON rusak menjadi DataFormatFailure
+[SodiScan] 2026-12-04T11:09:44.060489 [ERROR] Repository: Data rusak saat memuat | FormatException: bad
+#0      main.<anonymous closure>.<anonymous closure>.<anonymous closure> (file:///C:/Users/stephanie/SEM%205/Pemrograman%20Mobile/SodiScan/test/data/repository_guard_test.dart:30:59)
+#1      guardRemote (package:sodiscan/data/repositories/repository_guard.dart:22:21)
+#2      main.<anonymous closure>.<anonymous closure> (file:///C:/Users/stephanie/SEM%205/Pemrograman%20Mobile/SodiScan/test/data/repository_guard_test.dart:30:25)
+#3      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:25)
+<asynchronous suspension>
+#4      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#5      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+
+00:01 +44: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/repository_guard_test.dart: guardRemote timeout dan error lain menjadi NetworkFailure
+[SodiScan] 2026-12-04T11:09:44.070448 [WARN] Repository: Gagal memuat (jaringan) | TimeoutException: lama
+[SodiScan] 2026-12-04T11:09:44.070448 [WARN] Repository: Gagal memuat (jaringan) | Exception: offline
+00:01 +45: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/repository_guard_test.dart: logging error penyimpanan dicatat sebagai ERROR
+00:01 +46: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/repository_guard_test.dart: logging error jaringan dicatat sebagai WARN
+00:01 +47: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/repository_guard_test.dart: logging operasi sukses tidak menghasilkan log
+00:01 +48: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/data/settings_repository_impl_test.dart: default semua fitur mati
+00:01 +49: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/get_consumption_history_test.dart: mengelompokkan konsumsi per tanggal dengan tanggal terbaru di atas
+00:01 +50: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/get_consumption_history_test.dart: mengelompokkan konsumsi per tanggal dengan tanggal terbaru di atas
+00:01 +51: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/get_consumption_history_test.dart: konsumsi di dalam satu tanggal diurutkan dari yang terbaru
+00:01 +52: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/get_consumption_history_test.dart: menghasilkan list kosong jika belum ada konsumsi
+00:01 +53: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/mvp_business_logic_test.dart: BR2 - Product.sodiumFor menolak jumlah nol, negatif, dan tidak berhingga
+00:01 +54: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/mvp_business_logic_test.dart: BR2 - Product.sodiumFor produk tanpa data natrium menghasilkan 0 untuk jumlah valid
+00:01 +55: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/mvp_business_logic_test.dart: BR3 - RecordConsumption batas maksimal per catatan menerima natrium tepat 10000 mg
+00:01 +56: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/mvp_business_logic_test.dart: BR3 - RecordConsumption batas maksimal per catatan menolak natrium di atas 10000 mg tanpa menyimpan
+00:01 +57: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/mvp_business_logic_test.dart: BR3 - RecordConsumption batas maksimal per catatan menyimpan barcode dan sumber scan
+00:01 +58: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/mvp_business_logic_test.dart: BR4 - RiskStatus batas tepat 1500 Aman, 1500.1 Mendekati Batas, 2000 Mendekati Batas, 2000.1 Bahaya
+00:01 +59: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/mvp_business_logic_test.dart: BR5 - DailyNutrition sisa, kelebihan, dan progres hari kosong: sisa 2000 mg, progres 0, tidak melebihi batas
+00:01 +60: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/mvp_business_logic_test.dart: BR5 - DailyNutrition sisa, kelebihan, dan progres di bawah batas: sisa dan progres dihitung dari total
+00:01 +61: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/mvp_business_logic_test.dart: BR5 - DailyNutrition sisa, kelebihan, dan progres tepat di batas: sisa 0, belum melebihi batas, progres 1
+00:01 +62: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/mvp_business_logic_test.dart: BR5 - DailyNutrition sisa, kelebihan, dan progres melebihi batas: sisa tidak negatif dan progres dibatasi 1
+00:01 +63: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/mvp_business_logic_test.dart: BR5 - DailyNutrition sisa, kelebihan, dan progres tanggal dinormalisasi ke awal hari
+00:01 +64: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/product_test.dart: Product memakai data per saji jika tersedia
+00:01 +65: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/product_test.dart: Product memakai data per 100 g jika data per saji tidak ada
+00:01 +66: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/product_test.dart: Product mendeteksi produk tanpa data natrium
+00:01 +67: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/product_test.dart: GetProductByBarcode meneruskan barcode valid yang sudah di-trim ke repository
+00:01 +68: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/product_test.dart: GetProductByBarcode menolak barcode yang bukan 8 sampai 13 digit angka tanpa memanggil repository
+00:01 +69: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/product_test.dart: GetProductByBarcode - ingat produk dari Input Manual barcode yang pernah diinput manual dikenali tanpa memanggil Open Food Facts
+00:01 +70: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/product_test.dart: GetProductByBarcode - ingat produk dari Input Manual memakai catatan manual yang paling baru diubah
+00:01 +71: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/product_test.dart: GetProductByBarcode - ingat produk dari Input Manual catatan hasil scan dan catatan tanpa barcode diabaikan, lalu lanjut ke Open Food Facts
+00:01 +72: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/product_test.dart: GetProductByBarcode - ingat produk dari Input Manual penyimpanan lokal gagal dibaca tetap lanjut ke Open Food Facts
+00:01 +73: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/risk_status_test.dart: status aman sampai 1500 mg
+00:01 +74: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/risk_status_test.dart: status mendekati batas di atas 1500 mg sampai 2000 mg
+00:01 +75: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/risk_status_test.dart: status bahaya di atas 2000 mg
+00:01 +76: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/send_sodium_alert_test.dart: shouldAlert memberi peringatan hanya saat status naik ke Mendekati Batas atau Bahaya
+00:01 +77: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/send_sodium_alert_test.dart: shouldAlert tidak memberi peringatan jika status tetap, turun, atau masih Aman
+00:01 +78: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/send_sodium_alert_test.dart: shouldAlert tidak memberi peringatan saat pertama kali dibuka atau beda hari
+00:01 +79: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/send_sodium_alert_test.dart: mengirim notifikasi Mendekati Batas dengan sisa batas
+00:01 +80: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/send_sodium_alert_test.dart: mengirim notifikasi Bahaya dengan kelebihan batas
+00:01 +81: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/send_sodium_alert_test.dart: tidak mengirim notifikasi jika pengguna mematikan peringatan
+00:02 +82: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/sync_consumptions_test.dart: GetServerConsumptions mengurutkan data server dari yang terbaru
+00:02 +83: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/sync_consumptions_test.dart: UploadConsumptions mengirim semua data lokal tanpa duplikasi di server
+00:02 +84: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/sync_consumptions_test.dart: RestoreConsumptions menyimpan data baru dan memperbarui data yang sudah ada di perangkat
+00:02 +85: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/sync_consumptions_test.dart: Issue #1 upload melanjutkan dan melaporkan catatan yang gagal satu catatan gagal tidak menghentikan catatan berikutnya
+00:02 +86: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/sync_consumptions_test.dart: Issue #1 upload melanjutkan dan melaporkan catatan yang gagal semua catatan gagal melempar error pertama agar penyebab terlihat
+00:02 +87: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/sync_consumptions_test.dart: Issue #1 upload melanjutkan dan melaporkan catatan yang gagal data lokal kosong menghasilkan laporan 0 tanpa error
+00:02 +88: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/sync_consumptions_test.dart: Issue #1 upload melanjutkan dan melaporkan catatan yang gagal mengulang upload setelah server pulih mengirim catatan yang tadinya gagal
+00:02 +89: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/sync_consumptions_test.dart: Issue #2 restore memakai kebijakan last-modified-wins catatan lokal yang diedit lebih baru tidak ditimpa versi server
+00:02 +90: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/sync_consumptions_test.dart: Issue #2 restore memakai kebijakan last-modified-wins versi server yang lebih baru menimpa catatan lokal
+00:02 +91: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/sync_consumptions_test.dart: Issue #2 restore memakai kebijakan last-modified-wins waktu ubah sama: versi server dipakai agar perangkat konsisten dengan server
+00:02 +92: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/sync_consumptions_test.dart: Issue #2 restore memakai kebijakan last-modified-wins lastModifiedAt memakai consumedAt jika belum pernah diubah
+00:02 +93: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/sync_consumptions_test.dart: RestoreConsumptions gagal tidak mengubah data lokal
+00:02 +94: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/update_consumption_test.dart: mengubah nama (di-trim) dan sodium tanpa mengubah id, sumber, dan waktu
+00:02 +95: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/update_consumption_test.dart: menolak input tidak valid tanpa memanggil repository
+00:02 +96: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/usecases_test.dart: RecordConsumption menyimpan konsumsi manual dengan nama yang sudah di-trim
+00:02 +97: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/usecases_test.dart: RecordConsumption menolak sodium nol, negatif, dan bukan angka berhingga tanpa menyimpan
+00:02 +98: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/usecases_test.dart: RecordConsumption menolak nama makanan kosong
+00:02 +99: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/usecases_test.dart: GetDailySummary menjumlahkan sodium hari ini saja dan menentukan status risiko
+00:02 +100: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/validation/consumption_rules_test.dart: validateSodiumMg menerima nilai 1 sampai 10000 mg
+00:02 +101: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/validation/consumption_rules_test.dart: validateSodiumMg menolak nilai di atas 10000 mg
+00:02 +102: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/validation/consumption_rules_test.dart: validateSodiumMg menolak kosong, bukan angka, dan nol atau negatif
+00:02 +103: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/validation/consumption_rules_test.dart: validateProductName menolak nama kosong dan menerima nama berisi
+00:02 +104: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/validation/product_rules_test.dart: input_rules parseDecimal menerima koma sebagai pemisah desimal dan menolak bukan angka
+00:02 +105: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/validation/product_rules_test.dart: input_rules validatePositiveNumber memakai label yang sama untuk semua pesan
+00:02 +106: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/validation/product_rules_test.dart: validateBarcode menerima 8 sampai 13 digit
+00:02 +107: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/validation/product_rules_test.dart: validateBarcode menolak kosong, huruf, dan panjang salah
+00:02 +108: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/validation/product_rules_test.dart: validateAmount label mengikuti satuan produk
+00:02 +109: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/domain/validation/product_rules_test.dart: validateConsumptionInput (dipakai use case) memakai pesan yang sama dengan validator form
+00:02 +110: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/ci_gate_demo_test.dart: CI gate: total natrium harian = jumlah semua catatan tanpa duplikasi
+00:02 +111: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #1 pesan hasil "Kirim ke Server" semua berhasil memakai pesan lama
+00:02 +112: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #1 pesan hasil "Kirim ke Server" sebagian gagal menyebut jumlah berhasil, jumlah gagal, dan nama catatan
+00:02 +113: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #1 pesan hasil "Kirim ke Server" lebih dari tiga catatan gagal diringkas dengan "dan lainnya"
+00:02 +114: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #2 pesan hasil "Ambil ke HP" dan updatedAt saat edit tanpa konflik memakai pesan lama
+00:02 +115: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #2 pesan hasil "Ambil ke HP" dan updatedAt saat edit konflik menyebut catatan lokal yang dipertahankan
+00:02 +116: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #2 pesan hasil "Ambil ke HP" dan updatedAt saat edit UpdateConsumption mengisi updatedAt dengan waktu edit
+00:02 +117: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #2 pesan hasil "Ambil ke HP" dan updatedAt saat edit RecordConsumption membuat catatan baru tanpa updatedAt
+00:02 +118: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #3 porsi/berat ekstrem tidak menghasilkan Infinity jumlah porsi di atas batas ditolak
+00:02 +119: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #3 porsi/berat ekstrem tidak menghasilkan Infinity berat di atas batas ditolak
+00:02 +120: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #3 porsi/berat ekstrem tidak menghasilkan Infinity pesan batas menyebut satuan yang benar
+00:02 +121: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #3 porsi/berat ekstrem tidak menghasilkan Infinity angka yang tidak terbatas (Infinity) ditolak parser
+00:02 +122: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #3 porsi/berat ekstrem tidak menghasilkan Infinity Product.sodiumFor melempar ValidationFailure jika hasil kali menjadi Infinity
+00:02 +123: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #3 porsi/berat ekstrem tidak menghasilkan Infinity sodium Infinity ditolak dengan pesan "maksimal", NaN dengan pesan "lebih dari 0"
+00:02 +124: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #3 porsi/berat ekstrem tidak menghasilkan Infinity RecordConsumption tidak menyimpan Infinity ke penyimpanan
+00:02 +125: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #3 porsi/berat ekstrem tidak menghasilkan Infinity ProductLookupNotifier menampilkan pesan error jika porsi membuat sodium terlalu besar
+[SodiScan] 2026-12-04T11:09:45.525758 [INFO] Produk: Cari barcode ********0947
+[SodiScan] 2026-12-04T11:09:45.529399 [INFO] Produk: Hasil barcode ********0947: success
+[SodiScan] 2026-12-04T11:09:45.530378 [DEBUG] Produk: Validasi gagal: Jumlah sodium maksimal 10000 mg per catatan.
+00:02 +126: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #4 hapus gagal menyimpan pesan error di state gagal hapus: return false, pesan error tersimpan, data tetap ada
+[SodiScan] 2026-12-04T11:09:45.537246 [WARN] Konsumsi: Hapus konsumsi indomie-1 gagal | StorageFailure: delete failed
+00:02 +127: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #4 hapus gagal menyimpan pesan error di state hapus berhasil membersihkan pesan error sebelumnya
+[SodiScan] 2026-12-04T11:09:45.540183 [WARN] Konsumsi: Hapus konsumsi indomie-1 gagal | StorageFailure: delete failed
+[SodiScan] 2026-12-04T11:09:45.541160 [INFO] Konsumsi: Hapus konsumsi indomie-1 berhasil
+00:02 +128: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #4 hapus gagal menyimpan pesan error di state clearDeleteError menghapus pesan setelah ditampilkan
+[SodiScan] 2026-12-04T11:09:45.547546 [WARN] Konsumsi: Hapus konsumsi indomie-1 gagal | StorageFailure: delete failed
+00:02 +129: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #4 hapus gagal menyimpan pesan error di state hapus ganda saat proses berjalan diabaikan
+[SodiScan] 2026-12-04T11:09:45.551461 [INFO] Konsumsi: Hapus konsumsi indomie-1 berhasil
+00:02 +130: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #5 riwayat dikelompokkan menurut zona waktu lokal data UTC dikelompokkan ke tanggal lokal yang sama dengan waktunya
+00:02 +131: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #5 riwayat dikelompokkan menurut zona waktu lokal data dari server dengan akhiran Z disimpan sebagai waktu lokal
+00:02 +132: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #11 satu catatan Hive rusak tidak merusak seluruh riwayat catatan tanpa field wajib dilewati, catatan lain tetap dimuat
+[SodiScan] 2026-12-04T11:09:45.597659 [WARN] Hive: Catatan lokal rusak rusak dan dilewati | type 'Null' is not a subtype of type 'num' in type cast
+00:02 +133: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #11 satu catatan Hive rusak tidak merusak seluruh riwayat catatan dengan tanggal tidak valid dilewati
+[SodiScan] 2026-12-04T11:09:45.607961 [WARN] Hive: Catatan lokal tanggal rusak dan dilewati | FormatException: Invalid date format
+kemarin
+00:02 +134: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #11 satu catatan Hive rusak tidak merusak seluruh riwayat box yang seluruhnya rusak menghasilkan daftar kosong, bukan error
+[SodiScan] 2026-12-04T11:09:45.617284 [WARN] Hive: Catatan lokal a rusak dan dilewati | type 'int' is not a subtype of type 'String' in type cast
+[SodiScan] 2026-12-04T11:09:45.618260 [WARN] Hive: Catatan lokal b rusak dan dilewati | type 'Null' is not a subtype of type 'String' in type cast
+00:02 +135: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #12 nama makanan dibatasi 80 karakter nama tepat 80 karakter diterima, 81 karakter ditolak
+00:02 +136: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #12 nama makanan dibatasi 80 karakter spasi di awal/akhir tidak dihitung
+00:02 +137: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #12 nama makanan dibatasi 80 karakter validateConsumptionInput melempar ValidationFailure untuk nama terlalu panjang
+00:02 +138: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #12 nama makanan dibatasi 80 karakter clampProductName memotong nama produk panjang menjadi 80 karakter
+00:02 +139: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_bug_fixes_test.dart: Issue #12 nama makanan dibatasi 80 karakter produk hasil scan dengan nama sangat panjang tetap bisa disimpan
+[SodiScan] 2026-12-04T11:09:45.641007 [INFO] Produk: Cari barcode ********0947
+[SodiScan] 2026-12-04T11:09:45.641007 [INFO] Produk: Hasil barcode ********0947: success
+[SodiScan] 2026-12-04T11:09:45.641990 [INFO] Produk: Simpan berhasil
+00:03 +140: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #16 target natrium harian bisa diatur RiskStatus mengikuti target: Mendekati Batas mulai di atas 75% target
+00:03 +141: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #16 target natrium harian bisa diatur tanpa target, perilaku lama (2000 mg) tidak berubah
+00:03 +142: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #16 target natrium harian bisa diatur DailyNutrition memakai target untuk sisa, kelebihan, dan progres
+00:03 +143: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #16 target natrium harian bisa diatur GetDailySummary membaca target dari pengaturan
+00:03 +144: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #16 target natrium harian bisa diatur GetConsumptionHistory memakai target yang sama untuk setiap hari
+00:03 +145: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #16 target natrium harian bisa diatur pengaturan gagal dibaca: ringkasan tetap tampil dengan batas default 2000 mg
+[SodiScan] 2026-12-04T11:09:45.825294 [WARN] Pengaturan: Target natrium gagal dibaca, memakai default | StorageFailure: rusak
+00:03 +146: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #16 target natrium harian bisa diatur validasi target: kosong, bukan angka, dan di luar 1000–3000 ditolak
+00:03 +147: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #16 target natrium harian bisa diatur SettingsNotifier.setDailyLimit menyimpan target dan memberi pesan
+00:03 +148: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #16 target natrium harian bisa diatur SettingsNotifier menolak target di luar rentang tanpa menyimpan
+00:03 +149: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #16 target natrium harian bisa diatur SettingsNotifier: gagal simpan memberi pesan error dan target lama tetap
+00:03 +150: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #16 target natrium harian bisa diatur SettingsRepositoryImpl (Hive) default 2000 mg dan tetap tersimpan setelah aplikasi dibuka ulang
+00:03 +151: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #16 target natrium harian bisa diatur SettingsRepositoryImpl (Hive) default 2000 mg dan tetap tersimpan setelah aplikasi dibuka ulang
+00:03 +152: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #16 target natrium harian bisa diatur SettingsRepositoryImpl (Hive) default 2000 mg dan tetap tersimpan setelah aplikasi dibuka ulang
+00:03 +153: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #16 target natrium harian bisa diatur SettingsRepositoryImpl (Hive) default 2000 mg dan tetap tersimpan setelah aplikasi dibuka ulang
+00:03 +154: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #16 target natrium harian bisa diatur SettingsRepositoryImpl (Hive) default 2000 mg dan tetap tersimpan setelah aplikasi dibuka ulang
+00:03 +155: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #16 target natrium harian bisa diatur SettingsRepositoryImpl (Hive) default 2000 mg dan tetap tersimpan setelah aplikasi dibuka ulang
+00:03 +156: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #16 target natrium harian bisa diatur SettingsRepositoryImpl (Hive) default 2000 mg dan tetap tersimpan setelah aplikasi dibuka ulang
+00:03 +157: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #16 target natrium harian bisa diatur SettingsRepositoryImpl (Hive) default 2000 mg dan tetap tersimpan setelah aplikasi dibuka ulang
+00:03 +158: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/log_privacy_test.dart: Sumber log yang sebelumnya bocor L2 dan L4: LoggingHttpClient tidak mencatat barcode, ID, atau query
+00:03 +159: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #16 target natrium harian bisa diatur SettingsRepositoryImpl (Hive) nilai tersimpan yang rusak atau di luar rentang kembali ke default
+00:03 +160: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #16 target natrium harian bisa diatur SettingsRepositoryImpl (Hive) nilai tersimpan yang rusak atau di luar rentang kembali ke default
+00:03 +161: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/log_privacy_test.dart: Sumber log yang sebelumnya bocor L3: upload sebagian gagal tidak mencatat nama makanan
+00:03 +162: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #16 target natrium harian bisa diatur UI Pengaturan menampilkan target saat ini
+00:03 +163: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #16 target natrium harian bisa diatur UI Pengaturan menampilkan target saat ini
+00:03 +164: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #16 target natrium harian bisa diatur UI Pengaturan menampilkan target saat ini
+00:03 +165: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #16 target natrium harian bisa diatur UI Pengaturan input di luar rentang menampilkan pesan validasi dan tidak disimpan
+00:04 +166: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat mengetuk batang hari menggulir ke kartu hari tersebut
+00:04 +167: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat mengetuk batang hari menggulir ke kartu hari tersebut
+00:04 +168: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat mengetuk batang hari menggulir ke kartu hari tersebut
+00:04 +169: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat mengetuk batang hari menggulir ke kartu hari tersebut
+00:04 +170: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat mengetuk batang hari menggulir ke kartu hari tersebut
+00:04 +171: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat mengetuk batang hari menggulir ke kartu hari tersebut
+00:04 +172: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat mengetuk batang hari menggulir ke kartu hari tersebut
+00:04 +173: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat mengetuk batang hari menggulir ke kartu hari tersebut
+00:04 +174: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat mengetuk batang hari menggulir ke kartu hari tersebut
+00:04 +175: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat mengetuk batang hari menggulir ke kartu hari tersebut
+00:04 +176: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat mengetuk batang hari menggulir ke kartu hari tersebut
+00:04 +177: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat mengetuk batang hari menggulir ke kartu hari tersebut
+00:04 +178: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat mengetuk batang hari menggulir ke kartu hari tersebut
+00:04 +179: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat mengetuk batang hari menggulir ke kartu hari tersebut
+00:04 +180: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat mengetuk batang hari menggulir ke kartu hari tersebut
+00:04 +181: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat mengetuk batang hari menggulir ke kartu hari tersebut
+00:04 +182: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat mengetuk batang hari menggulir ke kartu hari tersebut
+00:04 +183: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat mengetuk batang hari menggulir ke kartu hari tersebut
+00:04 +184: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat mengetuk batang hari menggulir ke kartu hari tersebut
+00:04 +184: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #17 catat cepat makanan yang sering dicatat quickAdd mencatat ulang makanan dan memperbarui total hari ini
+[SodiScan] 2026-12-04T11:09:47.312733 [INFO] Konsumsi: Simpan berhasil
+00:04 +185: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat mengetuk batang hari menggulir ke kartu hari tersebut
+00:04 +185: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #17 catat cepat makanan yang sering dicatat quickAdd gagal menyimpan menampilkan pesan error
+[SodiScan] 2026-12-04T11:09:47.315659 [WARN] Konsumsi: Simpan gagal | StorageFailure: save failed
+00:04 +186: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat mengetuk batang hari menggulir ke kartu hari tersebut
+00:04 +187: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat mengetuk batang hari menggulir ke kartu hari tersebut
+00:04 +187: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Fitur #17 catat cepat makanan yang sering dicatat UI: kartu Catat Cepat mencatat makanan dengan sekali tekan
+[SodiScan] 2026-12-04T11:09:47.444761 [INFO] Konsumsi: Simpan berhasil
+00:04 +188: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat mengetuk batang hari menggulir ke kartu hari tersebut
+00:04 +189: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:04 +190: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:04 +191: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:04 +192: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:04 +193: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:04 +194: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:04 +195: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:04 +196: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:04 +197: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:04 +198: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:04 +199: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:04 +200: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:05 +201: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:05 +202: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:05 +203: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:05 +203: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p11/p11_new_features_test.dart: Bug #18 catatan yang dihapus muncul lagi setelah "Ambil ke HP" API DELETE 500 menjadi NetworkFailure
+[SodiScan] 2026-12-04T11:09:47.779387 [WARN] Repository: Gagal menghapus data di server (jaringan) | ApiException(500): Server merespons 500
+00:05 +204: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:05 +205: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:05 +206: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:05 +207: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:05 +207: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/add_consumption_notifier_test.dart: load menghasilkan success, empty, atau error sesuai hasil repository
+[SodiScan] 2026-12-04T11:09:48.072083 [WARN] Konsumsi: Ringkasan harian gagal dimuat | StorageFailure: load failed
+00:05 +208: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:05 +208: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/add_consumption_notifier_test.dart: submit kedua saat submit pertama berjalan diabaikan
+[SodiScan] 2026-12-04T11:09:48.078954 [INFO] Konsumsi: Simpan berhasil
+00:05 +209: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:05 +209: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/add_consumption_notifier_test.dart: submit gagal menyimpan pesan error dan mengembalikan isSubmitting ke false
+[SodiScan] 2026-12-04T11:09:48.083307 [WARN] Konsumsi: Simpan gagal | StorageFailure: save failed
+00:05 +210: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:05 +210: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/add_consumption_notifier_test.dart: delete menghapus konsumsi lalu menghitung ulang ringkasan harian
+[SodiScan] 2026-12-04T11:09:48.087217 [INFO] Konsumsi: Hapus konsumsi indomie-1 berhasil
+[SodiScan] 2026-12-04T11:09:48.087217 [WARN] Konsumsi: Hapus konsumsi indomie-1 gagal | StorageFailure: delete failed
+00:05 +211: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:05 +211: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/add_consumption_notifier_test.dart: update mengubah konsumsi lalu ringkasan dihitung ulang
+[SodiScan] 2026-12-04T11:09:48.091125 [INFO] Konsumsi: Simpan berhasil
+00:05 +212: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:05 +212: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/add_consumption_notifier_test.dart: update gagal di storage menampilkan pesan error
+[SodiScan] 2026-12-04T11:09:48.094092 [WARN] Konsumsi: Simpan gagal | StorageFailure: update failed
+00:05 +213: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:05 +213: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/add_consumption_notifier_test.dart: notifikasi dikirim saat catatan baru membuat status naik ke Bahaya
+[SodiScan] 2026-12-04T11:09:48.097020 [INFO] Konsumsi: Simpan berhasil
+[SodiScan] 2026-12-04T11:09:48.097995 [INFO] Konsumsi: Notifikasi natrium dikirim (danger)
+[SodiScan] 2026-12-04T11:09:48.099009 [INFO] Konsumsi: Simpan berhasil
+00:05 +214: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Jam konsumsi UI: kolom Waktu bawaannya jam sekarang
+00:05 +215: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat per minggu kalender (Minggu–Sabtu) mundur ke minggu lalu menampilkan catatan minggu tersebut, lalu maju lagi
+00:05 +215: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Urungkan setelah hapus undo menyimpan ulang catatan dengan id yang sama dan menghapus tombstone
+[SodiScan] 2026-12-04T11:09:48.178847 [INFO] Konsumsi: Hapus konsumsi indomie-1 berhasil
+[SodiScan] 2026-12-04T11:09:48.179852 [INFO] Konsumsi: Hapus konsumsi indomie-1 diurungkan
+00:05 +216: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat per minggu kalender (Minggu–Sabtu) mundur ke minggu lalu menampilkan catatan minggu tersebut, lalu maju lagi
+00:05 +216: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Urungkan setelah hapus undo gagal menampilkan pesan error
+[SodiScan] 2026-12-04T11:09:48.183731 [INFO] Konsumsi: Hapus konsumsi indomie-1 berhasil
+[SodiScan] 2026-12-04T11:09:48.183731 [WARN] Konsumsi: Urungkan hapus indomie-1 gagal | StorageFailure: save failed
+00:05 +217: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat per minggu kalender (Minggu–Sabtu) mundur ke minggu lalu menampilkan catatan minggu tersebut, lalu maju lagi
+00:05 +217: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: Urungkan setelah hapus submit dengan "Simpan ke Catat Cepat" ikut menyimpan makanan ke daftar
+[SodiScan] 2026-12-04T11:09:48.187194 [INFO] Konsumsi: Simpan berhasil
+00:05 +218: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Grafik Riwayat per minggu kalender (Minggu–Sabtu) mundur ke minggu lalu menampilkan catatan minggu tersebut, lalu maju lagi
+00:05 +219: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: UI Catat Cepat Input Manual dengan toggle Simpan ke Catat Cepat menampilkan kartu di Beranda
+00:05 +220: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: UI Catat Cepat Input Manual dengan toggle Simpan ke Catat Cepat menampilkan kartu di Beranda
+00:05 +221: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: UI Catat Cepat Input Manual dengan toggle Simpan ke Catat Cepat menampilkan kartu di Beranda
+00:05 +221: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/app_lock_notifier_test.dart: kunci aktif: autentikasi berhasil membuka aplikasi
+[SodiScan] 2026-12-04T11:09:48.406012 [INFO] KunciAplikasi: Hasil autentikasi: success
+00:05 +222: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: UI Catat Cepat Input Manual dengan toggle Simpan ke Catat Cepat menampilkan kartu di Beranda
+00:05 +222: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/app_lock_notifier_test.dart: dibatalkan pengguna: tetap terkunci dengan pesan, lalu bisa dicoba lagi
+[SodiScan] 2026-12-04T11:09:48.412262 [INFO] KunciAplikasi: Hasil autentikasi: cancelled
+[SodiScan] 2026-12-04T11:09:48.413244 [INFO] KunciAplikasi: Hasil autentikasi: success
+00:05 +223: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: UI Catat Cepat Input Manual dengan toggle Simpan ke Catat Cepat menampilkan kartu di Beranda
+00:05 +223: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/app_lock_notifier_test.dart: terlalu banyak percobaan dan gagal tetap terkunci dengan pesan berbeda
+[SodiScan] 2026-12-04T11:09:48.415198 [INFO] KunciAplikasi: Hasil autentikasi: lockedOut
+[SodiScan] 2026-12-04T11:09:48.415198 [INFO] KunciAplikasi: Hasil autentikasi: failed
+00:05 +224: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: UI Catat Cepat Input Manual dengan toggle Simpan ke Catat Cepat menampilkan kartu di Beranda
+00:05 +224: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/app_lock_notifier_test.dart: kunci layar HP dihapus: kunci aplikasi dimatikan agar pengguna tidak terkunci permanen
+[SodiScan] 2026-12-04T11:09:48.418157 [INFO] KunciAplikasi: Hasil autentikasi: notAvailable
+00:05 +225: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: UI Catat Cepat Input Manual dengan toggle Simpan ke Catat Cepat menampilkan kartu di Beranda
+00:05 +225: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/app_lock_notifier_test.dart: terkunci lagi setelah di latar belakang lebih lama dari batas waktu
+[SodiScan] 2026-12-04T11:09:48.420116 [INFO] KunciAplikasi: Hasil autentikasi: success
+[SodiScan] 2026-12-04T11:09:48.421113 [INFO] KunciAplikasi: Hasil autentikasi: cancelled
+00:05 +226: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: UI Catat Cepat Input Manual dengan toggle Simpan ke Catat Cepat menampilkan kartu di Beranda
+[SodiScan] 2026-12-04T11:09:48.561199 [INFO] Konsumsi: Simpan berhasil
+00:05 +227: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Time picker jam konsumsi memilih jam lebih awal menyimpan catatan dengan jam tersebut
+[SodiScan] 2026-12-04T11:09:48.813499 [INFO] Konsumsi: Simpan berhasil
+00:06 +228: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: UI Catat Cepat hasil pindai dengan toggle aktif ikut disimpan ke Catat Cepat
+[SodiScan] 2026-12-04T11:09:48.821844 [INFO] Produk: Cari barcode ********0947
+[SodiScan] 2026-12-04T11:09:48.853756 [INFO] Produk: Hasil barcode ********0947: success
+[SodiScan] 2026-12-04T11:09:49.028952 [INFO] Produk: Simpan berhasil
+00:06 +229: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Time picker jam konsumsi jam yang melewati waktu sekarang ditolak dan jam tetap "Sekarang"
+00:06 +230: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: UI Catat Cepat saran: Simpan memindahkan makanan ke Catat Cepat
+00:06 +231: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Time picker jam konsumsi tombol Sekarang mengembalikan jam pilihan ke jam sekarang
+00:06 +232: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Time picker jam konsumsi tombol Sekarang mengembalikan jam pilihan ke jam sekarang
+00:06 +233: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_quick_foods_time_undo_test.dart: UI Catat Cepat Lihat semua: cari, catat, lalu hapus dari daftar dan urungkan
+[SodiScan] 2026-12-04T11:09:49.403211 [INFO] Konsumsi: Simpan berhasil
+00:06 +234: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Tombol −/+ target natrium harian tambah dan kurangi 100 mg lalu simpan
+00:06 +235: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Tombol −/+ target natrium harian tidak bisa melewati batas atas 3000 mg dan batas bawah 1000 mg
+00:07 +236: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Stepper porsi di hasil pindai tombol + dan − mengubah porsi per 0,5 dan memperbarui perkiraan natrium
+[SodiScan] 2026-12-04T11:09:49.827098 [INFO] Produk: Cari barcode ********0947
+[SodiScan] 2026-12-04T11:09:49.850494 [INFO] Produk: Hasil barcode ********0947: success
+00:07 +237: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/p12/p12_interactions_test.dart: Stepper porsi di hasil pindai tombol − nonaktif di porsi terkecil, dan chip porsi mengisi jumlah
+[SodiScan] 2026-12-04T11:09:49.973953 [INFO] Produk: Cari barcode ********0947
+[SodiScan] 2026-12-04T11:09:49.987224 [INFO] Produk: Hasil barcode ********0947: success
+00:08 +238: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/base_notifier_test.dart: StateNotifier emit mengganti state dan memberi tahu listener
+00:08 +239: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/base_notifier_test.dart: StateNotifier emit setelah dispose diabaikan tanpa error
+00:08 +240: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/base_notifier_test.dart: runSubmit mengembalikan null jika aksi berhasil
+[SodiScan] 2026-12-04T11:09:51.428035 [INFO] Submit: Simpan berhasil
+00:08 +241: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/base_notifier_test.dart: runSubmit mengembalikan pesan ValidationFailure apa adanya
+[SodiScan] 2026-12-04T11:09:51.433505 [DEBUG] Submit: Validasi gagal: Nama wajib
+00:08 +242: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/base_notifier_test.dart: runSubmit mengembalikan pesan cadangan untuk exception lain
+[SodiScan] 2026-12-04T11:09:51.436255 [WARN] Submit: Simpan gagal | StorageFailure: disk penuh
+00:10 +243: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/history_notifier_test.dart: load menghasilkan success, empty, atau error sesuai hasil repository
+00:11 +244: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/product_lookup_notifier_test.dart: state awal idle
+00:11 +245: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/product_lookup_notifier_test.dart: search menghasilkan success, empty, atau error
+[SodiScan] 2026-12-04T11:09:54.749662 [INFO] Produk: Cari barcode ********0947
+[SodiScan] 2026-12-04T11:09:54.754128 [INFO] Produk: Hasil barcode ********0947: success
+[SodiScan] 2026-12-04T11:09:54.755111 [INFO] Produk: Cari barcode ********0947
+[SodiScan] 2026-12-04T11:09:54.755111 [INFO] Produk: Hasil barcode ********0947: empty
+[SodiScan] 2026-12-04T11:09:54.755111 [INFO] Produk: Cari barcode *********1234
+[SodiScan] 2026-12-04T11:09:54.755111 [INFO] Produk: Hasil barcode *********1234: empty
+[SodiScan] 2026-12-04T11:09:54.755111 [INFO] Produk: Cari barcode ********0947
+[SodiScan] 2026-12-04T11:09:54.756086 [WARN] Produk: Pencarian barcode ********0947 gagal | NetworkFailure: lookup failed
+00:12 +246: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/product_lookup_notifier_test.dart: retry mencari ulang barcode terakhir
+[SodiScan] 2026-12-04T11:09:54.759993 [INFO] Produk: Cari barcode ********0947
+[SodiScan] 2026-12-04T11:09:54.759993 [WARN] Produk: Pencarian barcode ********0947 gagal | NetworkFailure: lookup failed
+[SodiScan] 2026-12-04T11:09:54.759993 [INFO] Produk: Cari barcode ********0947
+[SodiScan] 2026-12-04T11:09:54.759993 [INFO] Produk: Hasil barcode ********0947: success
+00:12 +247: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/product_lookup_notifier_test.dart: pencarian kedua saat loading diabaikan
+[SodiScan] 2026-12-04T11:09:54.763457 [INFO] Produk: Cari barcode ********0947
+[SodiScan] 2026-12-04T11:09:54.763457 [INFO] Produk: Hasil barcode ********0947: success
+00:12 +248: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/product_lookup_notifier_test.dart: submit menyimpan konsumsi hasil scan satu kali walaupun dipanggil dua kali
+[SodiScan] 2026-12-04T11:09:54.766386 [INFO] Produk: Cari barcode ********0947
+[SodiScan] 2026-12-04T11:09:54.766386 [INFO] Produk: Hasil barcode ********0947: success
+[SodiScan] 2026-12-04T11:09:54.768341 [INFO] Produk: Simpan berhasil
+00:12 +249: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/product_lookup_notifier_test.dart: submit gagal menyimpan pesan error
+[SodiScan] 2026-12-04T11:09:54.770323 [INFO] Produk: Cari barcode ********0947
+[SodiScan] 2026-12-04T11:09:54.771269 [INFO] Produk: Hasil barcode ********0947: success
+[SodiScan] 2026-12-04T11:09:54.771269 [WARN] Produk: Simpan gagal | StorageFailure: save failed
+00:12 +250: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/settings_notifier_test.dart: mengaktifkan peringatan meminta izin notifikasi lalu menyimpan
+00:12 +251: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/settings_notifier_test.dart: izin notifikasi ditolak: switch tetap mati dan pesan arahan ditampilkan
+00:12 +252: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/settings_notifier_test.dart: mematikan peringatan tidak meminta izin
+00:12 +253: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/settings_notifier_test.dart: mengaktifkan kunci aplikasi butuh autentikasi berhasil
+00:12 +254: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/settings_notifier_test.dart: autentikasi dibatalkan atau HP tanpa kunci layar: pengaturan tidak berubah
+00:12 +255: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/providers/settings_notifier_test.dart: gagal menyimpan menampilkan pesan error
+00:13 +256: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/add_consumption/add_consumption_screen_test.dart: State 1 - menampilkan loading saat data pertama kali dimuat
+00:13 +257: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/add_consumption/delete_consumption_test.dart: hapus konsumsi langsung lalu total dan status dihitung ulang
+00:13 +258: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/add_consumption/delete_consumption_test.dart: hapus konsumsi langsung lalu total dan status dihitung ulang
+00:13 +259: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/add_consumption/delete_consumption_test.dart: hapus konsumsi langsung lalu total dan status dihitung ulang
+00:13 +259: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/add_consumption/add_consumption_screen_test.dart: State 4 - menampilkan error dan tombol Coba Lagi memuat ulang data
+[SodiScan] 2026-12-04T11:09:56.474210 [WARN] Konsumsi: Ringkasan harian gagal dimuat | StorageFailure: load failed
+00:13 +260: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/add_consumption/delete_consumption_test.dart: hapus konsumsi langsung lalu total dan status dihitung ulang
+[SodiScan] 2026-12-04T11:09:56.625036 [INFO] Konsumsi: Hapus konsumsi keripik-1 berhasil
+00:13 +261: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/add_consumption/add_consumption_screen_test.dart: State 5 - validasi form menolak input kosong, bukan angka, dan nol
+00:14 +261: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/add_consumption/delete_consumption_test.dart: Urungkan mengembalikan catatan yang sama dan menghapus tombstone
+[SodiScan] 2026-12-04T11:09:56.791800 [INFO] Konsumsi: Hapus konsumsi indomie-1 berhasil
+[SodiScan] 2026-12-04T11:09:56.828865 [INFO] Konsumsi: Hapus konsumsi indomie-1 diurungkan
+00:14 +262: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/add_consumption/add_consumption_screen_test.dart: State 5 - validasi form menolak input kosong, bukan angka, dan nol
+00:14 +262: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/add_consumption/delete_consumption_test.dart: menghapus konsumsi terakhir menampilkan empty state
+[SodiScan] 2026-12-04T11:09:56.919129 [INFO] Konsumsi: Hapus konsumsi indomie-1 berhasil
+00:14 +263: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/add_consumption/add_consumption_screen_test.dart: State 5 - validasi form menolak input kosong, bukan angka, dan nol
+00:14 +263: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/add_consumption/delete_consumption_test.dart: gagal menghapus menampilkan pesan error dan data tetap ada
+[SodiScan] 2026-12-04T11:09:57.002076 [WARN] Konsumsi: Hapus konsumsi indomie-1 gagal | StorageFailure: delete failed
+00:14 +264: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/add_consumption/add_consumption_screen_test.dart: State 5 - validasi form menolak input kosong, bukan angka, dan nol
+00:14 +265: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/add_consumption/add_consumption_screen_test.dart: State 6 - submit menampilkan loading, menonaktifkan tombol, dan mencegah double submit
+[SodiScan] 2026-12-04T11:09:57.619606 [INFO] Konsumsi: Simpan berhasil
+00:15 +266: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/add_consumption/add_consumption_screen_test.dart: Submit error - pesan gagal tampil dan form tetap bisa digunakan
+[SodiScan] 2026-12-04T11:09:57.889950 [WARN] Konsumsi: Simpan gagal | StorageFailure: save failed
+00:15 +267: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/add_consumption/edit_consumption_test.dart: form edit terisi data lama lalu perubahan tampil di Beranda
+[SodiScan] 2026-12-04T11:09:59.429657 [INFO] Konsumsi: Simpan berhasil
+00:16 +268: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/history/history_screen_test.dart: menampilkan konsumsi per tanggal beserta total dan status risiko
+00:16 +269: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/history/history_screen_test.dart: menampilkan konsumsi per tanggal beserta total dan status risiko
+00:17 +270: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/history/history_screen_test.dart: menampilkan empty state jika belum ada riwayat
+00:17 +271: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/history/history_screen_test.dart: menampilkan error dan bisa coba lagi
+00:17 +272: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/home/home_screen_test.dart: Beranda menampilkan tanggal, total, progres, sisa batas, dan tombol aksi
+00:18 +273: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/home/home_screen_test.dart: Beranda menampilkan kelebihan batas dan progres penuh saat status Bahaya
+00:18 +274: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/lock/app_lock_gate_test.dart: kunci mati - Beranda langsung tampil
+00:18 +275: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/home/home_screen_test.dart: tombol Input Manual membuka form, simpan kembali ke Beranda dengan total baru
+00:18 +275: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/lock/app_lock_gate_test.dart: menunggu autentikasi - layar kunci dengan loading menutupi Beranda
+[SodiScan] 2026-12-04T11:10:01.703946 [INFO] KunciAplikasi: Hasil autentikasi: success
+00:18 +276: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/home/home_screen_test.dart: tombol Input Manual membuka form, simpan kembali ke Beranda dengan total baru
+[SodiScan] 2026-12-04T11:10:01.606010 [INFO] Konsumsi: Simpan berhasil
+00:19 +277: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/logs/log_screen_test.dart: empty state saat belum ada log
+00:19 +277: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/lock/app_lock_gate_test.dart: dibatalkan - pesan tampil, tombol Buka Kunci membuka aplikasi
+[SodiScan] 2026-12-04T11:10:01.735965 [INFO] KunciAplikasi: Hasil autentikasi: cancelled
+[SodiScan] 2026-12-04T11:10:01.831195 [INFO] KunciAplikasi: Hasil autentikasi: success
+00:19 +278: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/logs/log_screen_test.dart: empty state saat belum ada log
+00:19 +278: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/lock/app_lock_gate_test.dart: HP tanpa kunci layar - aplikasi terbuka dengan pesan penjelasan
+[SodiScan] 2026-12-04T11:10:01.858665 [INFO] KunciAplikasi: Hasil autentikasi: notAvailable
+00:19 +279: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/logs/log_screen_test.dart: empty state saat belum ada log
+00:19 +279: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/home/home_screen_test.dart: Pindai Barcode lalu pilih Ketik Barcode, produk tidak ditemukan diarahkan ke Input Manual
+[SodiScan] 2026-12-04T11:10:01.889569 [INFO] Produk: Cari barcode ****5678
+[SodiScan] 2026-12-04T11:10:01.891075 [INFO] Produk: Hasil barcode ****5678: empty
+00:19 +280: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/logs/log_screen_test.dart: empty state saat belum ada log
+00:19 +281: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/home/home_screen_test.dart: produk tanpa data natrium: nama terisi otomatis dan barcode ikut tersimpan dari Input Manual
+00:19 +282: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/home/home_screen_test.dart: produk tanpa data natrium: nama terisi otomatis dan barcode ikut tersimpan dari Input Manual
+[SodiScan] 2026-12-04T11:10:02.088678 [INFO] Produk: Cari barcode *********1234
+[SodiScan] 2026-12-04T11:10:02.115613 [INFO] Produk: Hasil barcode *********1234: empty
+[SodiScan] 2026-12-04T11:10:02.278452 [INFO] Konsumsi: Simpan berhasil
+00:19 +283: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/logs/log_screen_test.dart: filter level hanya menampilkan error
+00:19 +284: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/home/home_screen_test.dart: ingat produk: barcode yang pernah diinput manual langsung dikenali saat dipindai ulang
+00:19 +285: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/home/home_screen_test.dart: ingat produk: barcode yang pernah diinput manual langsung dikenali saat dipindai ulang
+00:20 +286: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/home/home_screen_test.dart: ingat produk: barcode yang pernah diinput manual langsung dikenali saat dipindai ulang
+[SodiScan] 2026-12-04T11:10:02.420074 [INFO] Produk: Cari barcode ****5678
+[SodiScan] 2026-12-04T11:10:02.443943 [INFO] Produk: Hasil barcode ****5678: empty
+[SodiScan] 2026-12-04T11:10:02.588875 [INFO] Konsumsi: Simpan berhasil
+[SodiScan] 2026-12-04T11:10:02.684462 [INFO] Produk: Cari barcode ****5678
+[SodiScan] 2026-12-04T11:10:02.706144 [INFO] Produk: Hasil barcode ****5678: success
+00:20 +287: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/logs/log_screen_test.dart: hapus log setelah konfirmasi
+00:20 +288: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/home/home_screen_test.dart: kamera membaca barcode lalu Cari Produk langsung mencari produk tersebut
+[SodiScan] 2026-12-04T11:10:02.885818 [INFO] Produk: Cari barcode ********0947
+[SodiScan] 2026-12-04T11:10:02.908690 [INFO] Produk: Hasil barcode ********0947: success
+00:20 +289: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/logs/log_screen_test.dart: batal hapus tidak mengubah log
+00:20 +290: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/logs/log_screen_test.dart: batal hapus tidak mengubah log
+00:20 +291: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/product_lookup/product_lookup_screen_test.dart: Idle - menampilkan petunjuk sebelum pencarian
+00:21 +292: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/server_sync/server_sync_screen_test.dart: Loading - indikator tampil selama data server dimuat
+00:21 +293: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/server_sync/server_sync_screen_test.dart: Loading - indikator tampil selama data server dimuat
+00:21 +294: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/product_lookup/product_lookup_screen_test.dart: Loading - menampilkan indikator dan menonaktifkan tombol cari
+00:21 +295: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/product_lookup/product_lookup_screen_test.dart: Loading - menampilkan indikator dan menonaktifkan tombol cari
+00:21 +296: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/product_lookup/product_lookup_screen_test.dart: Loading - menampilkan indikator dan menonaktifkan tombol cari
+[SodiScan] 2026-12-04T11:10:04.183613 [INFO] Produk: Cari barcode ********0947
+[SodiScan] 2026-12-04T11:10:04.239474 [INFO] Produk: Hasil barcode ********0947: success
+00:21 +297: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/scanner/scanner_status_view_test.dart: Loading - menampilkan indikator saat kamera disiapkan
+00:21 +297: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/server_sync/server_sync_screen_test.dart: Error + Retry - gagal terhubung lalu berhasil setelah Coba Lagi
+[SodiScan] 2026-12-04T11:10:04.403746 [WARN] Sinkronisasi: Data server gagal dimuat | NetworkFailure: offline
+00:21 +298: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/scanner/scanner_status_view_test.dart: Loading - menampilkan indikator saat kamera disiapkan
+00:21 +298: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/product_lookup/product_lookup_screen_test.dart: Success - menampilkan data produk dan form porsi
+[SodiScan] 2026-12-04T11:10:04.505779 [INFO] Produk: Cari barcode ********0947
+[SodiScan] 2026-12-04T11:10:04.505779 [INFO] Produk: Hasil barcode ********0947: success
+00:21 +299: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/scanner/scanner_status_view_test.dart: Loading - menampilkan indikator saat kamera disiapkan
+00:21 +299: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/server_sync/server_sync_screen_test.dart: Error JSON rusak menampilkan pesan data tidak valid
+[SodiScan] 2026-12-04T11:10:04.558498 [WARN] Sinkronisasi: Data server gagal dimuat | DataFormatFailure: rusak
+00:21 +300: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/scanner/scanner_status_view_test.dart: Loading - menampilkan indikator saat kamera disiapkan
+00:21 +301: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/settings/settings_screen_test.dart: menampilkan pengaturan tersimpan
+00:21 +301: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/server_sync/server_sync_screen_test.dart: Kirim ke Server menyimpan data lokal ke backend lalu memuat ulang
+[SodiScan] 2026-12-04T11:10:04.675862 [INFO] Sinkronisasi: Mulai upload
+[SodiScan] 2026-12-04T11:10:04.676838 [INFO] Sinkronisasi: upload: 1/1 terkirim, 0 gagal, 0 dihapus, 0 hapus gagal
+[SodiScan] 2026-12-04T11:10:04.677814 [INFO] Sinkronisasi: upload selesai
+00:21 +302: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/settings/settings_screen_test.dart: menampilkan pengaturan tersimpan
+00:22 +302: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/product_lookup/product_lookup_screen_test.dart: Empty - produk tidak ditemukan dan produk tanpa data natrium
+[SodiScan] 2026-12-04T11:10:04.669969 [INFO] Produk: Cari barcode *********0000
+[SodiScan] 2026-12-04T11:10:04.670974 [INFO] Produk: Hasil barcode *********0000: empty
+[SodiScan] 2026-12-04T11:10:04.767750 [INFO] Produk: Cari barcode *********1234
+[SodiScan] 2026-12-04T11:10:04.767750 [INFO] Produk: Hasil barcode *********1234: empty
+00:22 +303: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/settings/settings_screen_test.dart: menampilkan pengaturan tersimpan
+00:22 +304: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/settings/settings_screen_test.dart: menampilkan pengaturan tersimpan
+00:22 +305: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/settings/settings_screen_test.dart: menampilkan pengaturan tersimpan
+00:22 +306: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/settings/settings_screen_test.dart: menampilkan pengaturan tersimpan
+00:22 +306: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/server_sync/server_sync_screen_test.dart: tombol sinkronisasi nonaktif selama proses agar tidak double tap
+[SodiScan] 2026-12-04T11:10:04.824430 [INFO] Sinkronisasi: Mulai upload
+[SodiScan] 2026-12-04T11:10:04.852933 [INFO] Sinkronisasi: upload: 1/1 terkirim, 0 gagal, 0 dihapus, 0 hapus gagal
+[SodiScan] 2026-12-04T11:10:04.852933 [INFO] Sinkronisasi: upload selesai
+00:22 +307: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/settings/settings_screen_test.dart: menampilkan pengaturan tersimpan
+00:22 +307: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/product_lookup/product_lookup_screen_test.dart: Empty - produk tidak ditemukan membawa barcode tanpa nama ke Input Manual
+[SodiScan] 2026-12-04T11:10:04.921507 [INFO] Produk: Cari barcode ****5678
+[SodiScan] 2026-12-04T11:10:04.922483 [INFO] Produk: Hasil barcode ****5678: empty
+00:22 +308: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/settings/settings_screen_test.dart: menampilkan pengaturan tersimpan
+00:22 +308: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/server_sync/server_sync_screen_test.dart: Ambil ke HP menyimpan data server ke perangkat
+[SodiScan] 2026-12-04T11:10:04.989624 [INFO] Sinkronisasi: Mulai restore
+[SodiScan] 2026-12-04T11:10:04.991131 [INFO] Sinkronisasi: restore: 1 baru, 0 diperbarui, 0 lokal dipertahankan, 0 dilewati
+[SodiScan] 2026-12-04T11:10:04.992113 [INFO] Sinkronisasi: restore selesai
+00:22 +309: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/settings/settings_screen_test.dart: menampilkan pengaturan tersimpan
+00:22 +309: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/product_lookup/product_lookup_screen_test.dart: Error - saat offline tersedia tombol Input Manual selain Coba Lagi
+[SodiScan] 2026-12-04T11:10:05.055913 [INFO] Produk: Cari barcode ********0947
+[SodiScan] 2026-12-04T11:10:05.056891 [WARN] Produk: Pencarian barcode ********0947 gagal | NetworkFailure: lookup failed
+00:22 +310: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/settings/settings_screen_test.dart: menampilkan pengaturan tersimpan
+00:22 +310: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/product_lookup/product_lookup_screen_test.dart: Error + Retry - tombol Coba Lagi mencari ulang barcode yang sama
+[SodiScan] 2026-12-04T11:10:05.172425 [INFO] Produk: Cari barcode ********0947
+[SodiScan] 2026-12-04T11:10:05.172425 [WARN] Produk: Pencarian barcode ********0947 gagal | NetworkFailure: lookup failed
+[SodiScan] 2026-12-04T11:10:05.197015 [INFO] Produk: Cari barcode ********0947
+[SodiScan] 2026-12-04T11:10:05.222300 [INFO] Produk: Hasil barcode ********0947: success
+00:22 +311: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/settings/settings_screen_test.dart: menampilkan pengaturan tersimpan
+00:22 +312: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/product_lookup/product_lookup_screen_test.dart: Validasi porsi - menolak kosong, bukan angka, dan nol
+[SodiScan] 2026-12-04T11:10:05.349426 [INFO] Produk: Cari barcode ********0947
+[SodiScan] 2026-12-04T11:10:05.349426 [INFO] Produk: Hasil barcode ********0947: success
+00:22 +313: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/accessibility_test.dart: Beranda memenuhi guideline ukuran tombol, label, dan kontras teks
+00:22 +314: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/accessibility_test.dart: Beranda memenuhi guideline ukuran tombol, label, dan kontras teks
+00:22 +315: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/accessibility_test.dart: Beranda memenuhi guideline ukuran tombol, label, dan kontras teks
+00:22 +315: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/product_lookup/product_lookup_screen_test.dart: Perhitungan natrium - memakai data per 100 g untuk produk tanpa data per saji
+[SodiScan] 2026-12-04T11:10:05.588789 [INFO] Produk: Cari barcode ********0742
+[SodiScan] 2026-12-04T11:10:05.589766 [INFO] Produk: Hasil barcode ********0742: success
+00:22 +316: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/accessibility_test.dart: Beranda memenuhi guideline ukuran tombol, label, dan kontras teks
+00:23 +317: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/accessibility_test.dart: Beranda memenuhi guideline ukuran tombol, label, dan kontras teks
+00:23 +318: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/accessibility_test.dart: Beranda memenuhi guideline ukuran tombol, label, dan kontras teks
+00:23 +319: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/product_lookup/product_lookup_screen_test.dart: Submit loading - tombol nonaktif, double tap dicegah, lalu kembali dengan hasil true
+[SodiScan] 2026-12-04T11:10:05.809690 [INFO] Produk: Cari barcode ********0947
+[SodiScan] 2026-12-04T11:10:05.810665 [INFO] Produk: Hasil barcode ********0947: success
+[SodiScan] 2026-12-04T11:10:05.995985 [INFO] Produk: Simpan berhasil
+00:23 +320: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/accessibility_test.dart: Form Input Manual memenuhi guideline aksesibilitas
+00:23 +320: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/screens/product_lookup/product_lookup_screen_test.dart: Submit error - pesan gagal tampil dan form tetap bisa digunakan
+[SodiScan] 2026-12-04T11:10:06.230994 [INFO] Produk: Cari barcode ********0947
+[SodiScan] 2026-12-04T11:10:06.230994 [INFO] Produk: Hasil barcode ********0947: success
+[SodiScan] 2026-12-04T11:10:06.334351 [WARN] Produk: Simpan gagal | StorageFailure: save failed
+00:23 +321: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/accessibility_test.dart: Form Input Manual memenuhi guideline aksesibilitas
+00:23 +322: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/accessibility_test.dart: pembaca layar membaca ringkasan harian sebagai satu kalimat lengkap
+00:23 +323: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/accessibility_test.dart: item konsumsi dibaca lengkap dan tombolnya menyebut nama makanan
+00:24 +324: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/accessibility_test.dart: teks diperbesar 200% - tidak overflow dan tombol aksi disusun vertikal
+00:24 +325: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/accessibility_test.dart: teks diperbesar 200% di Riwayat dan Sinkronisasi - tidak overflow
+00:25 +326: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/action_feedback_test.dart: Kirim ke Server - tombol yang ditekan berubah jadi "Mengirim..." lalu muncul hasil
+[SodiScan] 2026-12-04T11:10:08.671161 [INFO] Sinkronisasi: Mulai upload
+[SodiScan] 2026-12-04T11:10:08.718791 [INFO] Sinkronisasi: upload: 1/1 terkirim, 0 gagal, 0 dihapus, 0 hapus gagal
+[SodiScan] 2026-12-04T11:10:08.718791 [INFO] Sinkronisasi: upload selesai
+00:26 +327: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/action_feedback_test.dart: Ambil ke HP - tombol yang ditekan berubah jadi "Mengambil..."
+[SodiScan] 2026-12-04T11:10:08.946111 [INFO] Sinkronisasi: Mulai restore
+[SodiScan] 2026-12-04T11:10:08.959911 [INFO] Sinkronisasi: restore: 0 baru, 1 diperbarui, 0 lokal dipertahankan, 0 dilewati
+[SodiScan] 2026-12-04T11:10:08.960882 [INFO] Sinkronisasi: restore selesai
+00:26 +328: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/adaptive_layout_test.dart: HP portrait - Beranda satu kolom
+00:26 +328: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/action_feedback_test.dart: Hapus - item langsung hilang dan snackbar menawarkan Urungkan
+[SodiScan] 2026-12-04T11:10:09.073693 [INFO] Konsumsi: Hapus konsumsi indomie-1 berhasil
+00:26 +329: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/adaptive_layout_test.dart: HP portrait - Beranda satu kolom
+00:26 +330: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/adaptive_layout_test.dart: HP portrait - Beranda satu kolom
+00:26 +331: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/adaptive_layout_test.dart: HP portrait - Beranda satu kolom
+00:26 +332: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/adaptive_layout_test.dart: HP portrait - Beranda satu kolom
+00:26 +333: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/adaptive_layout_test.dart: HP landscape - Beranda dua kolom: ringkasan di kiri, daftar di kanan
+00:26 +334: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/adaptive_layout_test.dart: Tablet - konten satu kolom dibatasi lebarnya agar form tidak melebar
+00:27 +335: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/keyboard_safe_test.dart: field aktif dan tombol Simpan tetap terlihat di atas keyboard
+00:27 +336: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/keyboard_safe_test.dart: field aktif dan tombol Simpan tetap terlihat di atas keyboard
+00:27 +336: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/adaptive_layout_test.dart: Tablet landscape - Cari Produk: form di kiri, hasil di kanan
+[SodiScan] 2026-12-04T11:10:10.196316 [INFO] Produk: Cari barcode ********0947
+[SodiScan] 2026-12-04T11:10:10.232924 [INFO] Produk: Hasil barcode ********0947: success
+00:27 +337: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/keyboard_safe_test.dart: field aktif dan tombol Simpan tetap terlihat di atas keyboard
+00:27 +338: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/keyboard_safe_test.dart: tombol Next di keyboard pindah ke field sodium, Done langsung menyimpan
+00:28 +338 ~1: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/keyboard_safe_test.dart: tombol Next di keyboard pindah ke field sodium, Done langsung menyimpan
+00:28 +338 ~2: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/keyboard_safe_test.dart: tombol Next di keyboard pindah ke field sodium, Done langsung menyimpan
+00:28 +338 ~3: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/keyboard_safe_test.dart: tombol Next di keyboard pindah ke field sodium, Done langsung menyimpan
+00:28 +338 ~4: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/keyboard_safe_test.dart: tombol Next di keyboard pindah ke field sodium, Done langsung menyimpan
+00:28 +338 ~5: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/keyboard_safe_test.dart: tombol Next di keyboard pindah ke field sodium, Done langsung menyimpan
+00:28 +338 ~6: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/keyboard_safe_test.dart: tombol Next di keyboard pindah ke field sodium, Done langsung menyimpan
+00:28 +338 ~7: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/keyboard_safe_test.dart: tombol Next di keyboard pindah ke field sodium, Done langsung menyimpan
+00:28 +338 ~8: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/keyboard_safe_test.dart: tombol Next di keyboard pindah ke field sodium, Done langsung menyimpan
+00:28 +338 ~9: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/keyboard_safe_test.dart: tombol Next di keyboard pindah ke field sodium, Done langsung menyimpan
+00:28 +338 ~10: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/keyboard_safe_test.dart: tombol Next di keyboard pindah ke field sodium, Done langsung menyimpan
+[SodiScan] 2026-12-04T11:10:10.869088 [INFO] Konsumsi: Simpan berhasil
+00:28 +339 ~10: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/keyboard_safe_test.dart: validasi gagal memfokuskan field pertama yang salah agar terlihat
+00:28 +340 ~10: C:/Users/stephanie/SEM 5/Pemrograman Mobile/SodiScan/test/presentation/ux/keyboard_safe_test.dart: tap di luar field menutup keyboard
+00:28 +341 ~10: All tests passed!

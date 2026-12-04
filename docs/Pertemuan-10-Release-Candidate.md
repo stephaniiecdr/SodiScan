@@ -49,11 +49,15 @@ Tujuan: menyiapkan SodiScan sebagai **release candidate** (`1.0.0-rc.1`), yaitu 
 
 Privasi: log hanya berisi aksi, ID, status, dan pesan error. Nama makanan dan isi body request tidak dicatat.
 
+> **Diperbarui di Pertemuan 12.** Pengecekan ulang menemukan barcode, URL lengkap, dan nama makanan (pada upload yang sebagian gagal) masih masuk ke log. Sekarang barcode disamarkan, URL dicatat tanpa query/ID, nama makanan tidak dicatat, dan build release tidak lagi mencetak log ke `adb logcat`. Detail: [Pertemuan-12-Identifikasi-Risiko.md](Pertemuan-12-Identifikasi-Risiko.md).
+
 ### Cara membaca log saat aplikasi berjalan
 
 **a. Di HP (tanpa kabel):** buka **Pengaturan → Log Aplikasi**. Pilih filter `≥ WARN` atau `≥ ERROR` untuk melihat masalah saja, lalu tekan ikon **Salin** untuk mengirim log ke pengembang.
 
-**b. Dari komputer (HP terhubung USB / emulator):**
+**b. Dari komputer (HP terhubung USB / emulator, mode debug):**
+
+Sejak Pertemuan 12, cara ini hanya untuk build **debug/profile**. APK release tidak mencetak log ke konsol, jadi gunakan cara (a).
 
 ```bash
 flutter logs

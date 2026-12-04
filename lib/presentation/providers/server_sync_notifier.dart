@@ -43,11 +43,13 @@ class ServerSyncNotifier extends StateNotifier<ServerSyncState> {
         if (report.hasFailures) {
           AppLog.w(_tag, 'Upload sebagian gagal: ${report.failed.map((item) => item.id).join(', ')}');
         }
+        AppLog.i(_tag, uploadLogSummary(report));
         return uploadMessage(report);
       });
 
   Future<String> restore() => _sync(SyncAction.restore, () async {
         final report = await _restoreConsumptions();
+        AppLog.i(_tag, restoreLogSummary(report));
         return restoreMessage(report);
       });
 
@@ -65,6 +67,16 @@ class ServerSyncNotifier extends StateNotifier<ServerSyncState> {
     return '${parts.join(' ')}$deleted Tekan "Kirim ke Server" lagi untuk mengulang.';
   }
 
+  /// Ringkasan untuk log: hanya angka. [uploadMessage] berisi nama makanan,
+  /// jadi tidak boleh ikut dicatat.
+  static String uploadLogSummary(UploadReport report) =>
+      'upload: ${report.successCount}/${report.total} terkirim, ${report.failed.length} gagal, '
+      '${report.deleted} dihapus, ${report.failedDeletes} hapus gagal';
+
+  static String restoreLogSummary(RestoreReport report) =>
+      'restore: ${report.added} baru, ${report.updated} diperbarui, ${report.keptLocal} lokal dipertahankan, '
+      '${report.skippedDeleted} dilewati';
+
   static String restoreMessage(RestoreReport report) {
     final parts = <String>['${report.savedCount} catatan dari server disimpan ke perangkat.'];
     if (report.keptLocal > 0) parts.add('${report.keptLocal} catatan lokal yang lebih baru dipertahankan.');
@@ -80,7 +92,7 @@ class ServerSyncNotifier extends StateNotifier<ServerSyncState> {
     AppLog.i(_tag, 'Mulai ${syncAction.name}');
     try {
       final message = await action();
-      AppLog.i(_tag, '${syncAction.name} selesai: $message');
+      AppLog.i(_tag, '${syncAction.name} selesai');
       return message;
     } on Exception catch (error) {
       AppLog.w(_tag, '${syncAction.name} gagal', error);

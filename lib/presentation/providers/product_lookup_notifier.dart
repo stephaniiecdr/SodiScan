@@ -1,5 +1,6 @@
 import '../../core/errors/failures.dart';
 import '../../core/logging/app_log.dart';
+import '../../core/logging/log_redaction.dart';
 import '../../domain/entities/food_consumption.dart';
 import '../../domain/entities/product.dart';
 import '../../domain/usecases/get_product_by_barcode.dart';
@@ -30,15 +31,16 @@ class ProductLookupNotifier extends StateNotifier<ProductLookupState> {
     final code = barcode.trim();
     emit(ProductLookupState(status: LookupStatus.loading, barcode: code));
 
-    AppLog.i(_tag, 'Cari barcode $code');
+    final masked = maskBarcode(code);
+    AppLog.i(_tag, 'Cari barcode $masked');
     try {
       emit(_resultFor(await _getProductByBarcode(code)));
-      AppLog.i(_tag, 'Hasil barcode $code: ${state.status.name}');
+      AppLog.i(_tag, 'Hasil barcode $masked: ${state.status.name}');
     } on ValidationFailure catch (failure) {
       AppLog.d(_tag, 'Barcode tidak valid: ${failure.message}');
       emit(state.copyWith(status: LookupStatus.error, message: failure.message));
     } on Exception catch (error) {
-      AppLog.w(_tag, 'Pencarian barcode $code gagal', error);
+      AppLog.w(_tag, 'Pencarian barcode $masked gagal', error);
       emit(state.copyWith(status: LookupStatus.error, message: networkErrorText));
     }
   }

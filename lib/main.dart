@@ -7,6 +7,7 @@ import 'app.dart';
 import 'core/config/api_config.dart';
 import 'core/logging/app_log.dart';
 import 'core/logging/error_reporting.dart';
+import 'core/logging/log_redaction.dart';
 import 'core/logging/log_observers.dart';
 import 'data/datasources/local/consumption_local_data_source.dart';
 import 'data/datasources/local/hive_log_store.dart';
@@ -29,7 +30,7 @@ Future<void> main() async {
   createLifecycleLogger();
 
   final apiBaseUrl = sodiScanApiBaseUrl();
-  AppLog.i('App', 'SodiScan dimulai (mode: ${_buildMode()}, platform: ${defaultTargetPlatform.name}, API: $apiBaseUrl)');
+  AppLog.i('App', 'SodiScan dimulai (mode: ${_buildMode()}, platform: ${defaultTargetPlatform.name}, API: ${redactUrl(Uri.parse(apiBaseUrl))})');
 
   final box = await Hive.openBox<Map>(ConsumptionLocalDataSource.boxName);
   final deletedBox = await Hive.openBox<dynamic>(ConsumptionLocalDataSource.deletedBoxName);

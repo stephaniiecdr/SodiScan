@@ -80,10 +80,27 @@ void main() {
     await pumpScreen(tester);
 
     await tester.tap(find.byTooltip('Salin log'));
-    await tester.pump();
+    await tester.pumpAndSettle();
+    expect(find.text(LogScreen.copyWarningTitle), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Salin').last);
+    await tester.pumpAndSettle();
 
     expect(clipboardText, contains('[WARN] Test: timeout'));
     expect(find.text(LogScreen.copiedText), findsOneWidget);
+  });
+
+  testWidgets('batal di peringatan salin tidak mengisi clipboard', (tester) async {
+    store.write(entry(LogLevel.warning, 'timeout'));
+    await pumpScreen(tester);
+
+    await tester.tap(find.byTooltip('Salin log'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Batal'));
+    await tester.pumpAndSettle();
+
+    expect(clipboardText, isNull);
+    expect(find.text(LogScreen.copiedText), findsNothing);
   });
 
   testWidgets('hapus log setelah konfirmasi', (tester) async {

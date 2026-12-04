@@ -18,6 +18,10 @@ class LogScreen extends StatefulWidget {
 
   static const String copiedText = 'Log disalin ke clipboard.';
   static const String clearedText = 'Log dihapus.';
+  static const String copyWarningTitle = 'Salin log ke clipboard?';
+  static const String copyWarningText =
+      'Log berisi riwayat aktivitas aplikasi (barcode dan alamat sudah disamarkan). '
+      'Aplikasi lain dapat membaca clipboard, jadi tempelkan hanya ke pengembang yang Anda percaya.';
 
   static Route<void> route(BuildContext context) {
     final store = context.read<LogStore>();
@@ -48,6 +52,18 @@ class _LogScreenState extends State<LogScreen> {
   List<LogEntry> get _visible => _entries.where((entry) => entry.level.index >= _minLevel.index).toList();
 
   Future<void> _copy() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text(LogScreen.copyWarningTitle),
+        content: const Text(LogScreen.copyWarningText),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: const Text('Batal')),
+          FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: const Text('Salin')),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
     final text = _visible.reversed.map((entry) => entry.format(withStackTrace: true)).join('\n');
     await Clipboard.setData(ClipboardData(text: text));
     _showMessage(LogScreen.copiedText);

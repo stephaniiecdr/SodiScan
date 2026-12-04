@@ -1,19 +1,26 @@
 import 'package:flutter/foundation.dart';
 
 import 'log_entry.dart';
+import 'log_redaction.dart';
 import 'log_store.dart';
 
 typedef LogPrinter = void Function(String line);
 
-/// Logger aplikasi. Setiap log dicetak ke konsol (terlihat di `flutter logs`
-/// atau `adb logcat` dengan tag `flutter`, juga pada build release) dan
-/// disimpan ke [LogStore] agar bisa dilihat dari layar Log Aplikasi.
+void _discard(String line) {}
+
+/// Konsol hanya dipakai di mode debug/profile. Di release, log yang tercetak
+/// bisa dibaca siapa pun lewat `adb logcat`, jadi log hanya disimpan ke [LogStore].
+LogPrinter defaultLogPrinter({required bool release}) => release ? _discard : debugPrint;
+
+/// Logger aplikasi. Setiap log disimpan ke [LogStore] agar bisa dilihat dari
+/// layar Log Aplikasi, dan di mode debug/profile juga dicetak ke konsol
+/// (`flutter logs`). URL di pesan dan error selalu disamarkan dengan [redactText].
 class AppLog {
   AppLog._();
 
   static LogStore _store = InMemoryLogStore();
   static LogLevel _minLevel = kReleaseMode ? LogLevel.info : LogLevel.debug;
-  static LogPrinter _printer = debugPrint;
+  static LogPrinter _printer = defaultLogPrinter(release: kReleaseMode);
   static DateTime Function() _clock = DateTime.now;
 
   static LogStore get store => _store;
@@ -30,7 +37,7 @@ class AppLog {
   static void reset() {
     _store = InMemoryLogStore();
     _minLevel = kReleaseMode ? LogLevel.info : LogLevel.debug;
-    _printer = debugPrint;
+    _printer = defaultLogPrinter(release: kReleaseMode);
     _clock = DateTime.now;
   }
 
@@ -50,8 +57,8 @@ class AppLog {
       time: _clock(),
       level: level,
       tag: tag,
-      message: message,
-      error: error?.toString(),
+      message: redactText(message),
+      error: error == null ? null : redactText(error.toString()),
       stackTrace: stackTrace?.toString(),
     );
     try {
