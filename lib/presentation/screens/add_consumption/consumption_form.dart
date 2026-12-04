@@ -176,17 +176,17 @@ class _ConsumptionFormState extends State<ConsumptionForm> {
                 ),
                 if (!_isEditing) ...[
                   const SizedBox(height: 16),
-                  const FieldLabel('Jumlah cepat'),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
+                  // Satu baris; satuan "mg" di label agar kelima pilihan muat.
+                  const FieldLabel('Jumlah cepat (mg)'),
+                  PresetRow(
                     children: [
                       for (final amount in _quickAmounts)
-                        ChoiceChip(
+                        PresetPill(
                           key: Key('quickAmount_$amount'),
-                          label: Text('$amount mg'),
+                          label: '$amount',
+                          semanticLabel: '$amount mg',
                           selected: entered == amount,
-                          onSelected: isSubmitting ? null : (_) => _sodiumController.text = '$amount',
+                          onTap: isSubmitting ? null : () => _sodiumController.text = '$amount',
                         ),
                     ],
                   ),

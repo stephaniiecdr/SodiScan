@@ -8,6 +8,7 @@ import 'package:sodiscan/domain/repositories/settings_repository.dart';
 import 'package:sodiscan/domain/services/device_authenticator.dart';
 import 'package:sodiscan/domain/services/notification_service.dart';
 import 'package:sodiscan/domain/usecases/record_consumption.dart';
+import 'package:sodiscan/presentation/screens/history/history_screen.dart';
 import 'package:sodiscan/presentation/screens/scanner/scan_result.dart';
 import 'package:sodiscan/presentation/screens/settings/settings_screen.dart';
 
@@ -75,39 +76,70 @@ void main() {
       await tester.tap(find.byKey(const Key('openHistoryButton')));
       await tester.pumpAndSettle();
 
-      // (750 + 600 + 2400) / 3 hari tercatat = 1250 mg; 2 dari 3 hari tidak melewati 2000 mg.
+      // (750 + 600 + 2400) / 3 hari tercatat = 1250 mg; 2 hari tidak melewati 2000 mg.
+      // Hari ini Kamis, jadi minggu ini baru berjalan 5 hari (Minggu–Kamis).
       expect(find.text('1250 mg'), findsOneWidget);
-      expect(find.text('2 dari 7 hari'), findsOneWidget);
+      expect(find.text('2 dari 5 hari'), findsOneWidget);
     });
   });
 
-  group('Grafik Riwayat selalu berakhir di hari ini', () {
+  group('Grafik Riwayat per minggu kalender (Minggu–Sabtu)', () {
     Future<void> openHistory(WidgetTester tester, List<FoodConsumption> items) async {
       await pumpHomeApp(tester, repository: FakeConsumptionRepository(items: items));
       await tester.tap(find.byKey(const Key('openHistoryButton')));
       await tester.pumpAndSettle();
     }
 
-    testWidgets('hari tanpa catatan tetap muncul sebagai batang kosong sampai hari ini', (tester) async {
-      // Hari ini Kamis 1 Okt; catatan terakhir Senin 28 Sep (Selasa–Kamis tidak dicatat).
+    String weekRange(WidgetTester tester) => tester.widget<Text>(find.byKey(const Key('historyWeekRange'))).data!;
+
+    IconButton arrow(WidgetTester tester, String key) => tester.widget<IconButton>(find.byKey(Key(key)));
+
+    testWidgets('grafik menampilkan Minggu sampai Sabtu minggu ini, termasuk hari yang belum lewat', (tester) async {
+      // Hari ini Kamis 1 Okt 2026; catatan hanya hari Senin 28 Sep.
       await openHistory(tester, [_eaten('sen', 'Roti Senin', 3)]);
 
-      expect(find.text('25 Sep – 1 Okt 2026'), findsOneWidget);
-      for (final day in ['Jum', 'Sab', 'Min', 'Sen', 'Sel', 'Rab', 'Kam']) {
-        expect(find.text(day), findsOneWidget);
-      }
+      expect(weekRange(tester), '27 Sep – 3 Okt 2026');
+      final labels = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+      final xs = [for (final day in labels) tester.getCenter(find.text(day)).dx];
+      expect(xs, orderedEquals([...xs]..sort()), reason: 'urutan hari Minggu di kiri sampai Sabtu di kanan');
       // Rata-rata hanya dari hari yang tercatat; hari kosong tidak dihitung "dalam batas".
       expect(find.text('600 mg'), findsWidgets);
-      expect(find.text('1 dari 7 hari'), findsOneWidget);
+      expect(find.text('1 dari 5 hari'), findsOneWidget);
     });
 
-    testWidgets('catatan yang lebih lama dari 7 hari tidak masuk grafik', (tester) async {
-      await openHistory(tester, [_eaten('lama', 'Roti Lama', 10)]);
+    testWidgets('panah: minggu berikutnya nonaktif di minggu ini, sebelumnya hanya aktif jika ada data lama', (
+      tester,
+    ) async {
+      await openHistory(tester, [indomieConsumption()]);
 
-      expect(find.text('25 Sep – 1 Okt 2026'), findsOneWidget);
-      expect(find.text('0 dari 7 hari'), findsOneWidget);
-      // Kartu harinya tetap ada di daftar di bawah grafik.
-      expect(find.text('Roti Lama'), findsOneWidget);
+      expect(arrow(tester, 'historyNextWeek').onPressed, isNull);
+      expect(arrow(tester, 'historyPreviousWeek').onPressed, isNull);
+    });
+
+    testWidgets('mundur ke minggu lalu menampilkan catatan minggu tersebut, lalu maju lagi', (tester) async {
+      // Senin 21 Sep ada di minggu 20–26 Sep.
+      await openHistory(tester, [indomieConsumption(), _eaten('lama', 'Roti Lama', 10)]);
+      expect(find.text('750 mg'), findsWidgets);
+
+      await tester.tap(find.byKey(const Key('historyPreviousWeek')));
+      await tester.pumpAndSettle();
+
+      expect(weekRange(tester), '20 Sep – 26 Sep 2026');
+      expect(find.text('1 dari 7 hari'), findsOneWidget);
+      expect(arrow(tester, 'historyPreviousWeek').onPressed, isNull);
+      expect(arrow(tester, 'historyNextWeek').onPressed, isNotNull);
+
+      await tester.tap(find.byKey(const Key('historyNextWeek')));
+      await tester.pumpAndSettle();
+
+      expect(weekRange(tester), '27 Sep – 3 Okt 2026');
+      expect(find.text('1 dari 5 hari'), findsOneWidget);
+    });
+
+    test('awal minggu selalu hari Minggu', () {
+      expect(startOfWeek(DateTime(2026, 10, 1)), DateTime(2026, 9, 27)); // Kamis -> Minggu
+      expect(startOfWeek(DateTime(2026, 9, 27)), DateTime(2026, 9, 27)); // Minggu tetap
+      expect(startOfWeek(DateTime(2026, 10, 3)), DateTime(2026, 9, 27)); // Sabtu -> Minggu sebelumnya
     });
   });
 

@@ -74,7 +74,7 @@ Navy lebih gelap dan netral: `navy900 #0D1F3F` (utama), `navy800 #142B52`, `navy
 
 ### Perubahan per layar
 - **Beranda**: header berisi logo baru (kristal garam dalam sudut pemindai), nama aplikasi, dan tanggal. Kartu ringkasan memakai angka besar. Ada kotak saran saat status Mendekati Batas atau Bahaya. Catat Cepat berupa kartu yang bisa digeser. Bottom nav mengambang berisi Beranda, Riwayat, dan tombol pindai bulat.
-- **Riwayat**: judul besar dengan rentang tanggal, dan grafik batang 7 hari terakhir yang selalu berakhir di hari ini. Grafik menampilkan rata-rata hari yang tercatat, jumlah hari dalam batas, dan garis target. Hari tanpa catatan tampil sebagai batang kosong. Ketuk batang untuk menggulir ke kartu harinya.
+- **Riwayat**: grafik batang per minggu kalender (Minggu–Sabtu) dengan panah ‹ › untuk pindah minggu. Panah sebelumnya hanya aktif jika ada catatan lebih lama, dan panah berikutnya nonaktif di minggu berjalan. Grafik menampilkan rata-rata hari yang tercatat, "dalam batas X dari N hari" (di minggu berjalan, N = hari yang sudah lewat), dan garis target. Hari tanpa catatan tampil sebagai batang kosong, hari yang belum lewat tampil samar. Ketuk batang untuk menggulir ke kartu harinya.
 - **Input Manual**: label di atas kolom, chip jumlah cepat (150–1000 mg), dan footer menempel berisi "Total hari ini menjadi …" serta tombol Simpan.
 - **Cari Produk**: kolom pencarian menempel di atas, kartu produk dengan label kepadatan natrium (tinggi/sedang/rendah), stepper porsi dengan chip 0,5–2, dan kartu navy berisi perkiraan natrium serta total hari ini setelah dicatat.
 - **Kamera**: layar gelap, bingkai bersudut dengan garis pindai bergerak, dan lembar putih "Ketik Barcode".

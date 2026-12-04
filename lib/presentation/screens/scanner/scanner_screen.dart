@@ -73,13 +73,16 @@ class _ScannerScreenState extends State<ScannerScreen> {
         foregroundColor: Colors.white,
         centerTitle: true,
         leadingWidth: 64,
+        // Center agar tombol tetap bulat, tidak melar mengikuti tinggi toolbar.
         leading: Padding(
           padding: const EdgeInsets.only(left: 12),
-          child: IconButton(
-            tooltip: 'Tutup',
-            style: roundButton,
-            icon: const Icon(Icons.close_rounded, size: 20),
-            onPressed: () => Navigator.of(context).maybePop(),
+          child: Center(
+            child: IconButton(
+              tooltip: 'Tutup',
+              style: roundButton,
+              icon: const Icon(Icons.close_rounded, size: 20),
+              onPressed: () => Navigator.of(context).maybePop(),
+            ),
           ),
         ),
         title: const Text(
@@ -221,9 +224,10 @@ class _ScanFrameState extends State<_ScanFrame> with SingleTickerProviderStateMi
 
   @override
   Widget build(BuildContext context) {
-    final frameWidth = math.min(272.0, MediaQuery.sizeOf(context).width - 64);
-    const frameHeight = 200.0;
-    const radius = 28.0;
+    // Persegi panjang lebar mengikuti bentuk barcode kemasan (EAN/UPC) yang memanjang ke samping.
+    final frameWidth = math.min(340.0, MediaQuery.sizeOf(context).width - 40);
+    final frameHeight = (frameWidth * 0.56).clamp(150.0, 190.0);
+    const radius = 24.0;
 
     return Stack(
       fit: StackFit.expand,

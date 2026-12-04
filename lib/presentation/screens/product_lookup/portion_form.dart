@@ -149,10 +149,7 @@ class _PortionFormState extends State<PortionForm> {
                   onFieldSubmitted: (_) => _submit(),
                   onTapOutside: dismissKeyboard,
                   scrollPadding: fieldScrollPadding,
-                  decoration: InputDecoration(
-                    suffixText: unitLabel,
-                    helperText: _isServing ? 'Contoh: 1 atau 0,5' : 'Produk ini hanya punya data per 100 g',
-                  ),
+                  decoration: InputDecoration(suffixText: unitLabel),
                   validator: (value) => validateAmount(value, widget.product.unit),
                 ),
               ),
@@ -165,16 +162,23 @@ class _PortionFormState extends State<PortionForm> {
               ),
             ],
           ),
-          const SizedBox(height: 10),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
+          // Contoh rata kiri, sejajar dengan tepi kiri tombol −.
+          Padding(
+            padding: const EdgeInsets.only(left: 4, top: 6),
+            child: Text(
+              _isServing ? 'Contoh: 1 atau 0,5' : 'Produk ini hanya punya data per 100 g',
+              style: textTheme.bodySmall,
+            ),
+          ),
+          const SizedBox(height: 12),
+          // Empat pilihan cepat dalam satu baris dengan lebar sama.
+          PresetRow(
             children: [
               for (final preset in presets)
-                ChoiceChip(
-                  label: Text('${_format(preset)} $unitLabel'),
+                PresetPill(
+                  label: '${_format(preset)} $unitLabel',
                   selected: amount == preset,
-                  onSelected: isSubmitting ? null : (_) => _setAmount(preset),
+                  onTap: isSubmitting ? null : () => _setAmount(preset),
                 ),
             ],
           ),

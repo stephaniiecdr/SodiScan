@@ -126,6 +126,77 @@ class _ConsumedTimeFieldState extends State<ConsumedTimeField> {
   }
 }
 
+/// Tombol pilihan cepat (porsi, berat, atau jumlah natrium) yang disusun satu baris dengan lebar sama.
+/// Terisi navy saat terpilih; label mengecil jika teks diperbesar agar semua pilihan tetap muat.
+class PresetPill extends StatelessWidget {
+  const PresetPill({super.key, required this.label, required this.selected, required this.onTap, this.semanticLabel});
+
+  final String label;
+  final bool selected;
+  final VoidCallback? onTap;
+
+  /// Label untuk pembaca layar jika [label] disingkat (mis. "150" → "150 mg").
+  final String? semanticLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: semanticLabel,
+      excludeSemantics: semanticLabel != null,
+      child: Material(
+        color: selected ? AppColors.navy900 : AppColors.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.sm),
+          side: BorderSide(color: selected ? AppColors.navy900 : AppColors.line),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 44),
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    style: Theme.of(
+                      context,
+                    ).textTheme.labelLarge?.copyWith(fontSize: 13, color: selected ? Colors.white : AppColors.navy900),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Satu baris [PresetPill] dengan lebar sama.
+class PresetRow extends StatelessWidget {
+  const PresetRow({super.key, required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        for (var i = 0; i < children.length; i++) ...[
+          if (i > 0) const SizedBox(width: 8),
+          Expanded(child: children[i]),
+        ],
+      ],
+    );
+  }
+}
+
 /// Pilihan "Simpan ke Catat Cepat" pada form pencatatan.
 class SaveToQuickToggle extends StatelessWidget {
   const SaveToQuickToggle({super.key, required this.value, required this.onChanged});

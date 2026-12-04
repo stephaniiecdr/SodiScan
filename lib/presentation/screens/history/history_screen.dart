@@ -42,6 +42,14 @@ class _HistoryScreenState extends State<HistoryScreen> {
   final ScrollController _scroll = ScrollController();
   DateTime? _selected;
 
+  /// Minggu yang ditampilkan grafik: 0 = minggu ini, -1 = minggu lalu, dan seterusnya.
+  int _weekOffset = 0;
+
+  void _changeWeek(int delta) => setState(() {
+    _weekOffset += delta;
+    _selected = null;
+  });
+
   GlobalKey _keyFor(DateTime date) => _dayKeys.putIfAbsent(date, GlobalKey.new);
 
   /// Hari ini (tanpa jam). Memakai jam dari notifier Beranda jika ada, agar bisa dipalsukan di test.
@@ -82,16 +90,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
   Widget build(BuildContext context) {
     final state = context.watch<HistoryNotifier>().state;
     final days = state.days;
-    final today = _today(context);
 
     return Scaffold(
       appBar: AppBar(leadingWidth: 64, leading: const AppBackButton()),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _LargeHeader(
-            subtitle: days.isEmpty ? null : formatDateRange(DateTime(today.year, today.month, today.day - 6), today),
-          ),
+          const _LargeHeader(),
           Expanded(
             child: switch (state.status) {
               LoadStatus.loading => const Center(child: CircularProgressIndicator()),
@@ -126,11 +131,26 @@ class _HistoryScreenState extends State<HistoryScreen> {
 
   Widget _buildDays(BuildContext context, List<DailyNutrition> days) {
     final today = _today(context);
-    // Bawaannya hari terbaru yang ada catatannya dalam 7 hari terakhir; jika tidak ada, hari ini.
-    final latest = days.first.date;
-    final latestInWindow = !latest.isBefore(DateTime(today.year, today.month, today.day - 6));
-    final selected = _selected ?? (latestInWindow ? latest : today);
-    final chart = _WeekChart(days: days, today: today, selected: selected, onSelect: _select);
+    final thisWeek = startOfWeek(today);
+    final weekStart = DateTime(thisWeek.year, thisWeek.month, thisWeek.day + 7 * _weekOffset);
+    final weekEnd = DateTime(weekStart.year, weekStart.month, weekStart.day + 6);
+    final lastPassed = weekEnd.isAfter(today) ? today : weekEnd;
+    // Bawaannya hari terbaru yang ada catatannya di minggu ini; jika tidak ada, hari terakhir yang sudah lewat.
+    final latestWithData = days
+        .map((day) => day.date)
+        .where((date) => !date.isBefore(weekStart) && !date.isAfter(lastPassed))
+        .firstOrNull;
+    final selected = _selected ?? latestWithData ?? lastPassed;
+    final chart = _WeekChart(
+      days: days,
+      weekStart: weekStart,
+      today: today,
+      selected: selected,
+      onSelect: _select,
+      // Panah hanya aktif jika ada minggu lain yang bisa dilihat.
+      onPrevious: days.last.date.isBefore(weekStart) ? () => _changeWeek(-1) : null,
+      onNext: _weekOffset < 0 ? () => _changeWeek(1) : null,
+    );
     Widget card(DailyNutrition day) => _DayCard(key: _keyFor(day.date), day: day);
 
     if (isExpandedWidth(context)) {
@@ -171,9 +191,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
 }
 
 class _LargeHeader extends StatelessWidget {
-  const _LargeHeader({this.subtitle});
-
-  final String? subtitle;
+  const _LargeHeader();
 
   @override
   Widget build(BuildContext context) {
@@ -181,42 +199,52 @@ class _LargeHeader extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (subtitle != null)
-            Text(subtitle!, style: textTheme.bodyMedium?.copyWith(color: AppColors.muted, fontSize: 13)),
-          Semantics(
-            header: true,
-            child: Text('Riwayat Konsumsi', style: textTheme.headlineSmall?.copyWith(fontSize: 26, height: 1.25)),
-          ),
-        ],
+      child: Semantics(
+        header: true,
+        child: Text('Riwayat Konsumsi', style: textTheme.headlineSmall?.copyWith(fontSize: 26, height: 1.25)),
       ),
     );
   }
 }
 
-/// Ringkasan 7 hari terakhir sampai hari ini: rata-rata hari yang tercatat, jumlah hari dalam batas,
-/// dan grafik batang. Hari tanpa catatan tampil sebagai batang kosong.
+/// Awal minggu kalender (hari Minggu) untuk [date].
+DateTime startOfWeek(DateTime date) => DateTime(date.year, date.month, date.day - date.weekday % 7);
+
+/// Ringkasan satu minggu kalender (Minggu–Sabtu): rata-rata hari yang tercatat, jumlah hari dalam batas,
+/// dan grafik batang. Hari tanpa catatan tampil sebagai batang kosong, hari yang belum lewat tampil samar.
 class _WeekChart extends StatelessWidget {
-  const _WeekChart({required this.days, required this.today, required this.selected, required this.onSelect});
+  const _WeekChart({
+    required this.days,
+    required this.weekStart,
+    required this.today,
+    required this.selected,
+    required this.onSelect,
+    required this.onPrevious,
+    required this.onNext,
+  });
 
   final List<DailyNutrition> days;
+  final DateTime weekStart;
   final DateTime today;
   final DateTime selected;
   final ValueChanged<DateTime> onSelect;
+  final VoidCallback? onPrevious;
+  final VoidCallback? onNext;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final limit = days.first.dailyLimitMg;
     final byDate = {for (final day in days) day.date: day};
-    final window = [for (var i = 6; i >= 0; i--) DateTime(today.year, today.month, today.day - i)];
+    final window = [for (var i = 0; i < 7; i++) DateTime(weekStart.year, weekStart.month, weekStart.day + i)];
     final totals = [for (final date in window) byDate[date]?.totalSodiumMg ?? 0];
     final logged = totals.where((t) => t > 0).toList();
     final average = logged.isEmpty ? 0.0 : logged.reduce((a, b) => a + b) / logged.length;
     final within = logged.where((t) => t <= limit).length;
+    // "Dalam batas X dari N hari": di minggu berjalan N = hari yang sudah lewat, termasuk hari ini.
+    final passedDays = window.where((date) => !date.isAfter(today)).length;
     final maxValue = math.max(limit * 1.2, totals.reduce(math.max));
+    final arrowStyle = IconButton.styleFrom(foregroundColor: AppColors.navy900);
 
     Widget stat(String label, String value, String unit) {
       return Column(
@@ -250,17 +278,44 @@ class _WeekChart extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            Row(
+              children: [
+                IconButton(
+                  key: const Key('historyPreviousWeek'),
+                  tooltip: 'Minggu sebelumnya',
+                  style: arrowStyle,
+                  icon: const Icon(Icons.chevron_left_rounded),
+                  onPressed: onPrevious,
+                ),
+                Expanded(
+                  child: Text(
+                    formatDateRange(window.first, window.last),
+                    key: const Key('historyWeekRange'),
+                    textAlign: TextAlign.center,
+                    style: textTheme.titleMedium,
+                  ),
+                ),
+                IconButton(
+                  key: const Key('historyNextWeek'),
+                  tooltip: 'Minggu berikutnya',
+                  style: arrowStyle,
+                  icon: const Icon(Icons.chevron_right_rounded),
+                  onPressed: onNext,
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
             Wrap(
               spacing: 28,
               runSpacing: 12,
               children: [
                 stat('Rata-rata harian', formatSodiumMg(average).replaceAll(' mg', ''), 'mg'),
-                stat('Dalam batas', '$within', 'dari 7 hari'),
+                stat('Dalam batas', '$within', 'dari $passedDays hari'),
               ],
             ),
-            const SizedBox(height: 22),
+            const SizedBox(height: 14),
             SizedBox(
-              height: 150,
+              height: 124,
               child: LayoutBuilder(
                 builder: (context, constraints) {
                   const labelArea = 30.0;
@@ -305,6 +360,7 @@ class _WeekChart extends StatelessWidget {
                                   heightFactor: totals[i] / maxValue,
                                   barArea: barArea,
                                   selected: window[i] == selected,
+                                  isFuture: window[i].isAfter(today),
                                   onTap: byDate.containsKey(window[i]) ? () => onSelect(window[i]) : null,
                                 ),
                               ),
@@ -331,6 +387,7 @@ class _Bar extends StatelessWidget {
     required this.heightFactor,
     required this.barArea,
     required this.selected,
+    required this.isFuture,
     required this.onTap,
   });
 
@@ -340,14 +397,21 @@ class _Bar extends StatelessWidget {
   final double heightFactor;
   final double barArea;
   final bool selected;
+
+  /// Hari di minggu berjalan yang belum lewat: batang ditampilkan samar.
+  final bool isFuture;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    final color = status == null || total <= 0 ? AppColors.navy100 : riskStatusSolid(status!);
+    final color = status == null || total <= 0
+        ? (isFuture ? AppColors.navy50 : AppColors.navy100)
+        : riskStatusSolid(status!);
     final barHeight = math.max(4.0, barArea * heightFactor.clamp(0.0, 1.0));
     final label = total > 0
         ? '${formatDateId(date)}, ${formatSodiumMg(total)}, ${riskStatusLabel(status!)}'
+        : isFuture
+        ? '${formatDateId(date)}, belum berlalu'
         : '${formatDateId(date)}, tidak ada catatan';
 
     return Semantics(
