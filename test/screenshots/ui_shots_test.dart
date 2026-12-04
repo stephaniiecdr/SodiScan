@@ -66,7 +66,12 @@ void _shotTest(String description, WidgetTesterCallback body) =>
     testWidgets(description, body, skip: _folder == null || !autoUpdateGoldenFiles);
 
 void main() {
-  setUpAll(_loadFonts);
+  // Font hanya dimuat saat benar-benar merender. Saat `flutter test` biasa (termasuk di CI Linux)
+  // semua test di file ini dilewati, jadi folder font tidak perlu ada.
+  setUpAll(() async {
+    if (_folder == null || !autoUpdateGoldenFiles) return;
+    await _loadFonts();
+  });
 
   _shotTest('01 beranda aman', (tester) async {
     await pumpHomeApp(
