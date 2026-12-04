@@ -62,16 +62,13 @@ void main() {
     expect(find.text('1 catatan dari server disimpan ke perangkat.'), findsOneWidget);
   });
 
-  testWidgets('Hapus - konfirmasi lalu pesan hasil, item hilang dari daftar', (tester) async {
+  testWidgets('Hapus - item langsung hilang dan snackbar menawarkan Urungkan', (tester) async {
     await pumpHomeApp(tester, repository: repository);
 
     await tester.tap(find.byKey(const Key('deleteConsumption-indomie-1')));
     await tester.pumpAndSettle();
-    expect(find.text('Hapus Konsumsi?'), findsOneWidget);
-
-    await tester.tap(find.byKey(const Key('confirmDeleteButton')));
-    await tester.pumpAndSettle();
-    expect(find.text('Konsumsi dihapus.'), findsOneWidget);
+    expect(find.text('Indomie Mi Goreng dihapus.'), findsOneWidget);
+    expect(find.text('Urungkan'), findsOneWidget);
     expect(find.text('Belum ada makanan yang tercatat hari ini.'), findsOneWidget);
   });
 

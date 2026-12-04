@@ -1,5 +1,6 @@
 import '../entities/food_consumption.dart';
 import '../entities/frequent_food.dart';
+import '../entities/quick_food.dart';
 import '../repositories/consumption_repository.dart';
 
 /// Mengambil makanan yang paling sering dicatat (nama tanpa beda huruf besar/kecil
@@ -35,5 +36,5 @@ class GetFrequentFoods {
     return foods.take(limit).toList();
   }
 
-  static String _key(String name) => name.trim().toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
+  static String _key(String name) => foodNameKey(name);
 }

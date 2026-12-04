@@ -5,7 +5,7 @@ import '../../domain/entities/food_consumption.dart';
 import '../../domain/entities/frequent_food.dart';
 import '../../domain/usecases/delete_consumption.dart';
 import '../../domain/usecases/get_daily_summary.dart';
-import '../../domain/usecases/get_frequent_foods.dart';
+import '../../domain/usecases/manage_quick_foods.dart';
 import '../../domain/usecases/record_consumption.dart';
 import '../../domain/usecases/send_sodium_alert.dart';
 import '../../domain/usecases/update_consumption.dart';
@@ -19,35 +19,46 @@ class AddConsumptionNotifier extends StateNotifier<AddConsumptionState> {
     required UpdateConsumption updateConsumption,
     required DeleteConsumption deleteConsumption,
     SendSodiumAlert? sendSodiumAlert,
-    GetFrequentFoods? getFrequentFoods,
+    ManageQuickFoods? quickFoods,
     DateTime Function()? clock,
-  })  : _getFrequentFoods = getFrequentFoods,
-        _getDailySummary = getDailySummary,
-        _recordConsumption = recordConsumption,
-        _updateConsumption = updateConsumption,
-        _deleteConsumption = deleteConsumption,
-        _sendSodiumAlert = sendSodiumAlert,
-        _clock = clock ?? DateTime.now,
-        super(const AddConsumptionState());
+  }) : _quickFoods = quickFoods,
+       _getDailySummary = getDailySummary,
+       _recordConsumption = recordConsumption,
+       _updateConsumption = updateConsumption,
+       _deleteConsumption = deleteConsumption,
+       _sendSodiumAlert = sendSodiumAlert,
+       _clock = clock ?? DateTime.now,
+       super(AddConsumptionState(quickFoodsEnabled: quickFoods != null));
 
   static const String _tag = 'Konsumsi';
   static const String loadErrorText = 'Data tidak dapat dimuat.';
   static const String submitErrorText = 'Konsumsi gagal disimpan. Silakan coba lagi.';
   static const String updateErrorText = 'Perubahan gagal disimpan. Silakan coba lagi.';
   static const String deleteErrorText = 'Konsumsi gagal dihapus. Silakan coba lagi.';
+  static const String undoErrorText = 'Catatan gagal dikembalikan. Silakan coba lagi.';
+  static const String quickFoodErrorText = 'Catat Cepat gagal diperbarui. Silakan coba lagi.';
 
   final GetDailySummary _getDailySummary;
   final RecordConsumption _recordConsumption;
   final UpdateConsumption _updateConsumption;
   final DeleteConsumption _deleteConsumption;
   final SendSodiumAlert? _sendSodiumAlert;
-  final GetFrequentFoods? _getFrequentFoods;
+  final ManageQuickFoods? _quickFoods;
   final DateTime Function() _clock;
+
+  /// Waktu sekarang menurut jam notifier (bisa dipalsukan di test), dipakai sebagai jam konsumsi bawaan.
+  DateTime now() => _clock();
 
   static String quickAddSuccessText(FrequentFood food) =>
       '${food.productName} dicatat lagi (${formatSodiumMg(food.sodiumMg)}).';
 
-  /// Fitur #17: mencatat ulang makanan yang sering dimakan dengan sekali tekan.
+  static String pinnedText(String name) => '$name disimpan ke Catat Cepat.';
+
+  static String unpinnedText(String name) => '$name dihapus dari Catat Cepat.';
+
+  static String deletedText(String name) => '$name dihapus.';
+
+  /// Mencatat ulang makanan dari Catat Cepat dengan sekali tekan.
   Future<bool> quickAdd(FrequentFood food) {
     return _write(
       () => _recordConsumption(
@@ -69,11 +80,23 @@ class AddConsumptionNotifier extends StateNotifier<AddConsumptionState> {
 
   Future<void> refresh() => _fetchSummary();
 
-  Future<bool> submit({required String productName, required double sodiumMg, String? barcode}) {
-    return _write(
-      () => _recordConsumption(productName: productName, sodiumMg: sodiumMg, barcode: barcode),
-      errorText: submitErrorText,
-    );
+  /// [consumedAt] `null` berarti dimakan sekarang. [saveToQuick] juga menyimpan makanan ke Catat Cepat.
+  Future<bool> submit({
+    required String productName,
+    required double sodiumMg,
+    String? barcode,
+    DateTime? consumedAt,
+    bool saveToQuick = false,
+  }) {
+    return _write(() async {
+      final saved = await _recordConsumption(
+        productName: productName,
+        sodiumMg: sodiumMg,
+        barcode: barcode,
+        consumedAt: consumedAt,
+      );
+      if (saveToQuick) await _pinSafely(saved);
+    }, errorText: submitErrorText);
   }
 
   Future<bool> update(FoodConsumption original, {required String productName, required double sodiumMg}) {
@@ -103,6 +126,65 @@ class AddConsumptionNotifier extends StateNotifier<AddConsumptionState> {
     return true;
   }
 
+  /// "Urungkan" setelah menghapus: catatan yang sama dikembalikan.
+  Future<bool> undoDelete(FoodConsumption consumption) async {
+    try {
+      await _deleteConsumption.undo(consumption);
+      AppLog.i(_tag, 'Hapus konsumsi ${consumption.id} diurungkan');
+    } on Exception catch (error) {
+      AppLog.w(_tag, 'Urungkan hapus ${consumption.id} gagal', error);
+      emit(state.copyWith(deleteErrorMessage: undoErrorText));
+      return false;
+    }
+    await _fetchSummary();
+    return true;
+  }
+
+  /// Menyimpan makanan ke Catat Cepat (dari saran, hasil pindai, atau Urungkan lepas simpan).
+  Future<bool> pinQuickFood({
+    required String productName,
+    required double sodiumMg,
+    ConsumptionSource source = ConsumptionSource.manual,
+    String? barcode,
+  }) {
+    return _updateQuickFoods(
+      (quickFoods) => quickFoods.pin(productName: productName, sodiumMg: sodiumMg, source: source, barcode: barcode),
+    );
+  }
+
+  Future<bool> unpinQuickFood(String productName) => _updateQuickFoods((quickFoods) => quickFoods.unpin(productName));
+
+  /// "Nanti saja": saran untuk makanan ini tidak ditampilkan lagi.
+  Future<bool> dismissSuggestion(String productName) =>
+      _updateQuickFoods((quickFoods) => quickFoods.dismissSuggestion(productName));
+
+  Future<bool> _updateQuickFoods(Future<void> Function(ManageQuickFoods quickFoods) action) async {
+    final quickFoods = _quickFoods;
+    if (quickFoods == null) return false;
+    try {
+      await action(quickFoods);
+    } on Exception catch (error) {
+      AppLog.w(_tag, 'Catat Cepat gagal diperbarui', error);
+      return false;
+    }
+    await _refreshQuickFoods();
+    return true;
+  }
+
+  /// Konsumsi sudah tersimpan; gagal menyimpan ke Catat Cepat cukup dicatat di log.
+  Future<void> _pinSafely(FoodConsumption saved) async {
+    try {
+      await _quickFoods?.pin(
+        productName: saved.productName,
+        sodiumMg: saved.sodiumMg,
+        source: saved.source,
+        barcode: saved.barcode,
+      );
+    } on Exception catch (error) {
+      AppLog.w(_tag, 'Simpan ke Catat Cepat gagal', error);
+    }
+  }
+
   Future<bool> _write(Future<void> Function() action, {required String errorText}) async {
     if (state.isSubmitting) return false;
     emit(state.copyWith(isSubmitting: true, clearSubmitError: true));
@@ -119,13 +201,8 @@ class AddConsumptionNotifier extends StateNotifier<AddConsumptionState> {
     final previous = state.summary;
     try {
       final summary = await _getDailySummary(_clock());
-      final frequentFoods = await _loadFrequentFoods();
-      emit(state.copyWith(
-        loadStatus: _statusFor(summary),
-        summary: summary,
-        frequentFoods: frequentFoods,
-        clearLoadError: true,
-      ));
+      emit(state.copyWith(loadStatus: _statusFor(summary), summary: summary, clearLoadError: true));
+      await _refreshQuickFoods();
       await _alertIfNeeded(previous, summary);
     } on Exception catch (error) {
       AppLog.w(_tag, 'Ringkasan harian gagal dimuat', error);
@@ -133,15 +210,15 @@ class AddConsumptionNotifier extends StateNotifier<AddConsumptionState> {
     }
   }
 
-  /// Daftar catat cepat bersifat tambahan; jika gagal dimuat, ringkasan tetap tampil.
-  Future<List<FrequentFood>> _loadFrequentFoods() async {
-    final getFrequentFoods = _getFrequentFoods;
-    if (getFrequentFoods == null) return const [];
+  /// Catat Cepat bersifat tambahan; jika gagal dimuat, ringkasan tetap tampil.
+  Future<void> _refreshQuickFoods() async {
+    final quickFoods = _quickFoods;
+    if (quickFoods == null) return;
     try {
-      return await getFrequentFoods();
+      emit(state.copyWith(frequentFoods: await quickFoods.list(), quickSuggestions: await quickFoods.suggestions()));
     } on Exception catch (error) {
       AppLog.w(_tag, 'Daftar catat cepat gagal dimuat', error);
-      return const [];
+      emit(state.copyWith(frequentFoods: const [], quickSuggestions: const []));
     }
   }
 

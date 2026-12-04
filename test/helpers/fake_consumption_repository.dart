@@ -45,6 +45,8 @@ class FakeConsumptionRepository implements ConsumptionRepository {
     if (saveGate != null) await saveGate!.future;
     if (failSave) throw const StorageFailure('save failed');
     items.add(consumption);
+    // Sama seperti penyimpanan lokal asli: menyimpan ulang id yang sama menghapus tombstone-nya.
+    deletedIds.remove(consumption.id);
   }
 
   @override

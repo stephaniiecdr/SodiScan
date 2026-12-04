@@ -13,8 +13,9 @@ import 'domain/services/notification_service.dart';
 import 'domain/usecases/delete_consumption.dart';
 import 'domain/usecases/get_consumption_history.dart';
 import 'domain/usecases/get_daily_summary.dart';
-import 'domain/usecases/get_frequent_foods.dart';
+import 'domain/repositories/quick_food_repository.dart';
 import 'domain/usecases/get_product_by_barcode.dart';
+import 'domain/usecases/manage_quick_foods.dart';
 import 'domain/usecases/record_consumption.dart';
 import 'domain/usecases/send_sodium_alert.dart';
 import 'domain/usecases/sync_consumptions.dart';
@@ -30,6 +31,7 @@ class SodiScanApp extends StatelessWidget {
     required this.consumptionRepository,
     required this.consumptionSyncRepository,
     required this.productRepository,
+    required this.quickFoodRepository,
     required this.settingsRepository,
     required this.authenticator,
     required this.notificationService,
@@ -39,6 +41,7 @@ class SodiScanApp extends StatelessWidget {
   final ConsumptionRepository consumptionRepository;
   final ConsumptionSyncRepository consumptionSyncRepository;
   final ProductRepository productRepository;
+  final QuickFoodRepository quickFoodRepository;
   final SettingsRepository settingsRepository;
   final DeviceAuthenticator authenticator;
   final NotificationService notificationService;
@@ -66,7 +69,7 @@ class SodiScanApp extends StatelessWidget {
         ChangeNotifierProvider(
           create: (_) => AddConsumptionNotifier(
             getDailySummary: GetDailySummary(consumptionRepository, settingsRepository: settingsRepository),
-            getFrequentFoods: GetFrequentFoods(consumptionRepository),
+            quickFoods: ManageQuickFoods(quickFoodRepository, consumptionRepository),
             recordConsumption: recordConsumption,
             updateConsumption: UpdateConsumption(consumptionRepository),
             deleteConsumption: DeleteConsumption(consumptionRepository),

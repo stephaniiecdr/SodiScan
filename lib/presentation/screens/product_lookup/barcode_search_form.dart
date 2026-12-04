@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../providers/product_lookup_notifier.dart';
 import '../../providers/product_lookup_state.dart';
 import '../../../domain/validation/product_rules.dart';
+import '../../widgets/field_label.dart';
 import '../../widgets/form_feedback.dart';
 import '../../widgets/keyboard_safe.dart';
 import '../scanner/scanner_screen.dart';
@@ -57,6 +58,7 @@ class _BarcodeSearchFormState extends State<BarcodeSearchForm> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          const FieldLabel('Kode Barcode'),
           TextFormField(
             key: const Key('barcodeField'),
             controller: _barcodeController,
@@ -67,10 +69,10 @@ class _BarcodeSearchFormState extends State<BarcodeSearchForm> {
             keyboardType: TextInputType.number,
             textInputAction: TextInputAction.search,
             onFieldSubmitted: (_) => _search(),
+            style: const TextStyle(fontWeight: FontWeight.w600, letterSpacing: 0.6),
             decoration: InputDecoration(
-              labelText: 'Kode Barcode',
-              helperText: 'Contoh: 089686010947',
-              prefixIcon: const Icon(Icons.qr_code),
+              hintText: 'Contoh: 089686010947',
+              prefixIcon: const Icon(Icons.qr_code_2_rounded),
               suffixIcon: IconButton(
                 key: const Key('scanCameraButton'),
                 tooltip: 'Pindai dengan kamera',
@@ -81,10 +83,10 @@ class _BarcodeSearchFormState extends State<BarcodeSearchForm> {
             validator: validateBarcode,
           ),
           const SizedBox(height: 12),
-          FilledButton.tonalIcon(
+          FilledButton.icon(
             key: const Key('searchButton'),
             onPressed: isBusy ? null : _search,
-            icon: isSearching ? const ButtonSpinner() : const Icon(Icons.search),
+            icon: isSearching ? const ButtonSpinner() : const Icon(Icons.search_rounded, size: 19),
             label: Text(isSearching ? 'Mencari...' : 'Cari Produk'),
           ),
         ],

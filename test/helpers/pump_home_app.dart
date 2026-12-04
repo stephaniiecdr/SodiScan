@@ -5,8 +5,8 @@ import 'package:sodiscan/core/theme/app_theme.dart';
 import 'package:sodiscan/domain/usecases/delete_consumption.dart';
 import 'package:sodiscan/domain/usecases/get_consumption_history.dart';
 import 'package:sodiscan/domain/usecases/get_daily_summary.dart';
-import 'package:sodiscan/domain/usecases/get_frequent_foods.dart';
 import 'package:sodiscan/domain/usecases/get_product_by_barcode.dart';
+import 'package:sodiscan/domain/usecases/manage_quick_foods.dart';
 import 'package:sodiscan/domain/usecases/record_consumption.dart';
 import 'package:sodiscan/domain/usecases/sync_consumptions.dart';
 import 'package:sodiscan/domain/usecases/update_consumption.dart';
@@ -17,6 +17,9 @@ import 'package:sodiscan/presentation/screens/scanner/scan_result.dart';
 import 'fake_consumption_repository.dart';
 import 'fake_consumption_sync_repository.dart';
 import 'fake_product_repository.dart';
+import 'fake_quick_food_repository.dart';
+
+export 'fake_quick_food_repository.dart';
 
 const Size phonePortrait = Size(390, 844);
 const Size phoneLandscape = Size(844, 390);
@@ -38,7 +41,7 @@ Future<void> pumpHomeApp(
   ScanResult? scanResult,
   double pixelRatio = 1,
   TransitionBuilder? overlay,
-  bool quickAdd = false,
+  FakeQuickFoodRepository? quickFoods,
 }) async {
   useLogicalSize(tester, size, pixelRatio: pixelRatio);
   final syncRepository = server ?? FakeConsumptionSyncRepository();
@@ -48,7 +51,7 @@ Future<void> pumpHomeApp(
     recordConsumption: recordConsumption,
     updateConsumption: UpdateConsumption(repository),
     deleteConsumption: DeleteConsumption(repository),
-    getFrequentFoods: quickAdd ? GetFrequentFoods(repository) : null,
+    quickFoods: quickFoods == null ? null : ManageQuickFoods(quickFoods, repository, clock: () => fixedNow),
     clock: () => fixedNow,
   );
   addTearDown(notifier.dispose);
